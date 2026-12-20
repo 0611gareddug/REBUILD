@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>REBUILD 기획서</title>
-<meta name="claude:search" content="2D 탑다운 도트 판타지 오픈월드 액션 RPG 'REBUILD'의 기획서예요. 네모난 블록 몸 캐릭터가 맑은 낮의 마을과 들판·숲을 돌며 슬라임과 고블린을 잡고, 대장간에서 몸 부품을 갈아 끼우며 강해지는 게임의 기능, 조작, 화면 구조, 성장 체계를 정리하고 움직이는 도트 시안을 보여줘요.">
+<meta name="claude:search" content="2D 탑다운 도트 판타지 오픈월드 액션 RPG 'REBUILD'의 기획서예요. 머리가 큰 2등신 도트 캐릭터가 맑은 낮의 마을과 들판·숲을 돌며 슬라임과 고블린을 잡고, 대장간에서 몸 부품을 갈아 끼우며 강해지는 게임의 기능, 조작, 화면 구조, 성장 체계를 정리하고 움직이는 도트 시안을 보여줘요.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <style>
 :root{color-scheme:light;--bg:#f4f8ee;--bg2:#e6f1dc;--ink:#2b2233;--mut:#5e5a68;--grass:#3f9a40;--sky:#2f86c8;--gold:#c8862a;--red:#d9473a;--line:#cfdcc0;--card:#ffffff}
@@ -45,45 +45,46 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 .stage{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;background:#6dbd4f;border-radius:10px;overflow:hidden;border:4px solid #3b2416;box-shadow:0 6px 0 #2b1d14}
 .stage canvas[data-scene]{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
 .ui{position:absolute;font-family:Galmuri11,sans-serif;color:#fffaf0;line-height:1.2;pointer-events:none}
-.pnl{background:rgba(59,36,22,.86);border:.28cqw solid #e8b84a;border-radius:.7cqw;box-shadow:0 .3cqw 0 rgba(0,0,0,.25)}
+.pnl{background:rgba(24,22,34,.82);border:.22cqw solid rgba(255,255,255,.55);border-radius:.6cqw;box-shadow:0 0 0 .22cqw rgba(24,22,34,.6)}
 .zone{left:50%;top:2.4%;transform:translateX(-50%);text-align:center;padding:.8cqw 2.4cqw}
 .zone b{display:block;font-size:2.8cqw;color:#fff}
 .zone i{display:block;font-style:normal;font-size:1.45cqw;color:#f3e7cf;margin-top:.4cqw}
 .zone em{display:block;font-style:normal;font-size:1.4cqw;color:#9be07a;margin-top:.3cqw}
 .menu{left:1%;top:16%;display:flex;flex-direction:column;gap:.5cqw}
-.menu div{display:flex;flex-direction:column;align-items:center;font-size:1.1cqw;color:#fffaf0;text-shadow:0 .15cqw 0 #3b2416}
-.menu canvas{width:3.4cqw;height:auto;image-rendering:pixelated;background:#fff6e4;border:.25cqw solid #3b2416;border-radius:.6cqw;padding:.55cqw;box-sizing:content-box;box-shadow:0 .25cqw 0 #8a5a34}
+.menu div{display:flex;flex-direction:column;align-items:center;font-size:1.05cqw;color:#fff;text-shadow:.1cqw .1cqw 0 #221a26,-.1cqw .1cqw 0 #221a26,.1cqw -.1cqw 0 #221a26,-.1cqw -.1cqw 0 #221a26}
+.menu canvas{width:3.2cqw;height:auto;image-rendering:pixelated;background:rgba(24,22,34,.78);border:.22cqw solid rgba(255,255,255,.55);border-radius:.6cqw;padding:.6cqw;box-sizing:content-box}
 .quest{left:8.4%;top:3%;font-size:1.35cqw;padding:.8cqw 1.1cqw}
 .quest b{color:#f2c94c;display:block;margin-bottom:.35cqw}
 .quest s{text-decoration:none;color:#9be07a}
 .mm{right:1.2%;top:3%;width:19cqw;padding:.3cqw}
 .mm canvas{width:100%;display:block;image-rendering:pixelated;border-radius:.3cqw}
 .mm span{display:block;font-size:1.1cqw;text-align:center;padding:.3cqw 0 .1cqw}
-.hud{left:50%;bottom:1.6%;transform:translateX(-50%);width:54%;display:grid;gap:.5cqw;padding:.7cqw 1cqw}
+.hud{left:50%;bottom:1.4%;transform:translateX(-50%);width:48%;display:grid;gap:.4cqw;padding:.5cqw .8cqw}
 .bars{display:grid;grid-template-columns:auto 1fr auto;gap:.8cqw;align-items:center;font-size:1.35cqw}
 .bar{height:1.25cqw;background:#2b1d14;border-radius:.3cqw;overflow:hidden;border:.18cqw solid #1a110b}
 .bar>i{display:block;height:100%}
 .slots{display:flex;gap:.55cqw;justify-content:center}
-.slot{width:4.2cqw;aspect-ratio:1;background:#fff6e4;border:.25cqw solid #8a5a34;border-radius:.5cqw;position:relative;font-size:1.05cqw;color:#3b2416}
-.slot.sk{border-color:#2f86c8}.slot.it{border-color:#d9473a}
+.slot{width:3.7cqw;aspect-ratio:1;background:rgba(255,255,255,.08);border:.22cqw solid rgba(255,255,255,.35);border-radius:.5cqw;position:relative;font-size:1.05cqw;color:#fff}
+.slot.sk{border-color:#5ff0e6}.slot.it{border-color:#ff8a8a}
 .slot sup{position:absolute;left:.35cqw;top:.2cqw}
 .slot sub{position:absolute;right:.35cqw;bottom:.2cqw}
-.slot .ico{position:absolute;inset:24%;border-radius:.3cqw;border:.18cqw solid #3b2416}
+.slot .ico{position:absolute;inset:26%;border-radius:.3cqw;border:.18cqw solid #221a26}
 .slot .cd{position:absolute;inset:auto 0 0 0;height:45%;background:rgba(59,36,22,.55)}
 .tag{font-size:1.1cqw;transform:translate(-50%,-100%);white-space:nowrap;color:#fff;text-shadow:.12cqw .12cqw 0 #2b1d2a,-.12cqw .12cqw 0 #2b1d2a,.12cqw -.12cqw 0 #2b1d2a,-.12cqw -.12cqw 0 #2b1d2a}
 .tag em{font-style:normal;color:#ffe066}
 .tag.npc{color:#f2c94c}
 .side{right:2.5%;top:6%;width:30%;padding:1.2cqw 1.5cqw;font-size:1.45cqw}
 .side h4{margin:0 0 .8cqw;font-size:1.9cqw;color:#f2c94c;font-weight:400}
-.side .row{display:flex;justify-content:space-between;gap:1cqw;padding:.38cqw 0;border-bottom:.15cqw dashed rgba(232,184,74,.4)}
+.side .row{display:flex;justify-content:space-between;align-items:center;gap:1cqw;padding:.38cqw 0;border-bottom:.15cqw dashed rgba(255,255,255,.2)}
+.side .row canvas{width:2.6cqw;image-rendering:pixelated;vertical-align:middle;margin-right:.6cqw}
 .up{color:#9be07a}.dn{color:#ff9a8a}
-.side .g3{color:#8ac8ff}
+.side .g3{color:#8ac8ff}.side .g2{color:#9be07a}
 .step{left:3%;bottom:4%;font-size:1.5cqw;padding:.6cqw 1.2cqw}
 .phone{max-width:820px;margin:0 auto;background:#2b2233;border-radius:36px;padding:14px 24px}
 .joy{left:5%;bottom:8%;width:16cqw;aspect-ratio:1;border-radius:50%;border:.5cqw solid rgba(255,250,240,.7);background:rgba(59,36,22,.35)}
 .joy i{position:absolute;left:30%;top:22%;width:40%;aspect-ratio:1;border-radius:50%;background:rgba(255,250,240,.85)}
 .btns{right:3%;bottom:5%;width:26cqw;aspect-ratio:1}
-.btns div{position:absolute;border-radius:50%;display:grid;place-items:center;font-size:1.6cqw;background:rgba(59,36,22,.72);border:.4cqw solid #e8b84a;color:#fffaf0}
+.btns div{position:absolute;border-radius:50%;display:grid;place-items:center;font-size:1.6cqw;background:rgba(24,22,34,.6);border:.35cqw solid rgba(255,255,255,.7);color:#fff}
 .fs{right:22%;top:3%;font-size:1.3cqw;padding:.6cqw 1cqw}
 .lv{display:flex;height:22px;border-radius:6px;overflow:hidden;border:2px solid #3b2416;margin:8px 0 4px;font:12px Galmuri11,sans-serif;color:#fff}
 .lv span{display:grid;place-items:center}
@@ -97,12 +98,12 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 
 <section class="band hero" id="sum"><div class="wrap">
 <h1>REBUILD 기획서</h1>
-<p class="lead">네모난 블록 몸의 모험가가 맑은 낮의 판타지 마을에서 출발해 들판과 숲을 누비며 슬라임과 고블린을 잡고, 대장간에서 몸 부품을 갈아 끼우며 강해지는 2D 탑다운 도트 오픈월드 액션 RPG예요.</p>
+<p class="lead">머리가 큰 2등신 모험가가 맑은 낮의 판타지 마을에서 출발해 들판과 숲을 누비며 슬라임과 고블린을 잡고, 대장간에서 몸 부품을 갈아 끼우며 강해지는 2D 탑다운 도트 오픈월드 액션 RPG예요.</p>
 <div class="grid">
 <div class="card"><h3>확정한 것</h3><ul>
 <li>맑은 낮의 전형적인 판타지 오픈월드</li>
-<li>캐릭터는 모두 네모난 블록 몸, 배경은 세밀한 도트</li>
-<li>화면 해상도 960×540: 지난 시안보다 점이 2배 잘아요</li>
+<li>그림체는 양배추 용사단을 기준으로 디테일·빛·그림자를 올린 2등신 도트</li>
+<li>화면 해상도 640×360, 풀 언덕은 흙벽이 보이는 단차 지형</li>
 <li>마을(이장, 상점 주인, 대장장이, 경비병·모험가) + 지역 3개, 레벨 1~30</li>
 <li>실시간 액션 전투, 난이도 높게</li>
 <li>몸 부품이 스킬을 정하고, 대장간에서 불꽃 튀며 교체</li>
@@ -110,12 +111,11 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <li>항상 보이는 메뉴, 죽으면 마을로 + 골드 일부 잃음</li>
 <li>혼자 먼저, 멀티는 다음 업데이트, 대사 없이 연출로만</li>
 </ul></div>
-<div class="card"><h3>바뀐 점(지난 시안 대비)</h3><ul>
-<li>밤 → <b>맑은 낮</b>, 남색·보라 → <b>풀빛·하늘색·나무색</b></li>
-<li>애니풍 인형 → <b>블록 몸 캐릭터</b></li>
-<li>기계 잔해 들판 → <b>마을과 들판이 이어진 오픈월드</b></li>
-<li>작업실 → <b>마을 대장간</b>, 대장장이가 직접 부품을 끼워요</li>
-<li>세로줄 갈대(비처럼 보였던 것)는 없앴어요</li>
+<div class="card"><h3>양배추 용사단에서 올린 점</h3><ul>
+<li>캐릭터: 2등신 비율은 그대로, 몸통·팔 명암, 눈 반짝임, 볼터치, 걷기·공격 동작</li>
+<li>지형: 풀 언덕 윗면 결, 흙벽 지층, 흙벽 위로 늘어진 풀, 아래 그림자</li>
+<li>세계: 집, 노점, 우물, 대장간, 강과 다리, 나무 그림자, 굴뚝 연기, 나비</li>
+<li>UI: 같은 반투명 어두운 판에 흰 테두리, 아이콘을 도트로</li>
 </ul>
 <p class="note">아래 시안은 실제 게임과 같은 방식(코드로 찍은 도트)으로 그렸고 움직여요. 이름과 숫자는 모두 예시예요.</p></div>
 </div>
@@ -131,11 +131,11 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <div><canvas data-ic="bag"></canvas>가방</div><div><canvas data-ic="quest"></canvas>퀘스트</div><div><canvas data-ic="part"></canvas>부품</div><div><canvas data-ic="stat"></canvas>스탯</div><div><canvas data-ic="title"></canvas>칭호</div><div><canvas data-ic="warp"></canvas>워프</div><div><canvas data-ic="set"></canvas>설정</div>
 </div>
 <div class="ui pnl mm"><canvas data-mini></canvas><span>햇살 마을 · 햇살 들판</span></div>
-<div class="ui tag npc" style="left:54.2%;top:27.2%">이장</div>
-<div class="ui tag npc" style="left:20.6%;top:31.2%">상점 주인</div>
-<div class="ui tag npc" style="left:15.2%;top:69%">대장장이</div>
-<div class="ui tag" style="left:74.6%;top:50%">나 <em>Lv 7</em></div>
-<div class="ui tag" style="left:90%;top:31%">고블린 <em>Lv 9</em></div>
+<div class="ui tag npc" style="left:45.6%;top:29.6%">이장</div>
+<div class="ui tag npc" style="left:18%;top:35%">상점 주인</div>
+<div class="ui tag npc" style="left:13.4%;top:71%">대장장이</div>
+<div class="ui tag" style="left:72.2%;top:52%">나 <em>Lv 7</em></div>
+<div class="ui tag" style="left:92.4%;top:47.6%">고블린 <em>Lv 9</em></div>
 <div class="ui pnl hud">
 <div class="bars"><span>Lv 7</span><div class="bar"><i style="width:64%;background:linear-gradient(#9be07a,#4f9a3c)"></i></div><span style="color:#f2c94c">1,513 G</span></div>
 <div class="slots">
@@ -149,7 +149,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 </div>
 </div>
 </div>
-<p class="cap">마을과 들판 사이에 경계 화면이 없어요. 다리를 건너면 지역 이름이 뜨고 바로 싸움이 시작돼요. 머리 위 노란 느낌표는 퀘스트, 금화는 상점, 망치는 대장간 표시예요.</p>
+<p class="cap">캐릭터 하나가 가로 약 20픽셀(2등신)이에요. 마을과 들판 사이에 경계 화면이 없어요. 다리를 건너면 지역 이름이 뜨고 바로 싸움이 시작돼요. 머리 위 노란 느낌표는 퀘스트, 금화는 상점, 망치는 대장간 표시예요.</p>
 </div></section>
 
 <section class="band alt" id="world"><div class="wrap">
@@ -157,7 +157,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <p>슬라임, 고블린, 늑대, 해골이 사는 평화로운 판타지 대륙이에요. 주인공은 큰 부상으로 몸 일부를 잃은 모험가이고, 마을 대장장이가 쇠로 된 팔을 만들어 붙여 준 날부터 이야기가 시작돼요. 몬스터와 보스에게서 나온 재료로 새 부품을 만들어 몸을 다시 지으며(REBUILD) 더 먼 지역으로 나아가요.</p>
 <div class="grid">
 <div class="card"><h3>색</h3><p>밝은 풀빛, 하늘색 강, 따뜻한 나무색 집, 빨강·파랑·주황 지붕. 해는 왼쪽 위에 있고 모든 물체가 오른쪽 아래로 옅은 그림자를 드리워요. 탁한 색은 쓰지 않아요.</p></div>
-<div class="card"><h3>캐릭터</h3><p>사람도 몬스터도 네모난 블록 몸이에요. 머리·몸통·팔·다리가 상자 모양이고, 상자마다 위는 밝고 오른쪽은 어두워 입체감이 나요. 얼굴은 점 눈과 웃는 입으로 단순하게 해요.</p></div>
+<div class="card"><h3>캐릭터</h3><p>머리가 큰 2등신이에요. 머리카락·모자로 직업이 바로 보이고(이장은 흰 수염, 상점 주인은 빨간 모자, 대장장이는 빨간 머리띠, 경비병은 투구), 몸통 왼쪽은 밝고 오른쪽은 어두워요. 바꿔 낀 팔 부품은 몸에서 색이 달라 바로 보여요.</p></div>
 <div class="card"><h3>이야기 전하는 법</h3><p>대사는 없어요. NPC 머리 위 아이콘, 표정과 몸짓, 지역에 들어갈 때 뜨는 이름과 한 줄 설명, 보스 등장 장면으로 이야기를 풀어요.</p></div>
 </div>
 </div></section>
@@ -268,19 +268,19 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 </div></section>
 
 <section class="band alt" id="shop"><div class="wrap">
-<h2>시안 3. 상점: 반신 초상화</h2>
+<h2>시안 3. 상점</h2>
 <div class="stage">
-<canvas data-scene="shop" aria-label="빨간 모자를 쓴 블록 몸 상점 주인이 손을 흔들며 물약을 든 반신 초상화와 상품 목록"></canvas>
+<canvas data-scene="shop" aria-label="잡화점 카운터 뒤의 빨간 모자 상점 주인과 손님으로 온 주인공, 상품 목록"></canvas>
 <div class="ui pnl side" style="top:8%"><h4>잡화점</h4>
-<div class="row"><span>빨간 물약</span><span>30 G</span></div>
-<div class="row"><span>파란 물약</span><span>45 G</span></div>
-<div class="row"><span>수리 키트</span><span>40 G</span></div>
-<div class="row"><span>보통 망치 팔</span><span class="g2">180 G</span></div>
-<div class="row"><span>튼튼한 도약 다리</span><span class="g3">520 G</span></div>
+<div class="row"><span><canvas data-it="rp"></canvas>빨간 물약</span><span>30 G</span></div>
+<div class="row"><span><canvas data-it="bp"></canvas>파란 물약</span><span>45 G</span></div>
+<div class="row"><span><canvas data-it="kit"></canvas>수리 키트</span><span>40 G</span></div>
+<div class="row"><span><canvas data-it="arm"></canvas>보통 망치 팔</span><span class="g2">180 G</span></div>
+<div class="row"><span><canvas data-it="leg"></canvas>튼튼한 도약 다리</span><span class="g3">520 G</span></div>
 <div class="row"><span>보유</span><span style="color:#f2c94c">1,513 G</span></div>
 </div>
 </div>
-<p class="cap">상점 주인을 3/4으로 살짝 돌려 세워서 머리와 몸의 옆면이 보여요. 창문 쪽(왼쪽)은 밝고 반대쪽은 어둡고, 한 손은 흔들고 다른 손엔 물약을 들고 있어요. 표정은 기본, 웃음, 놀람 3가지를 넣어요. 이장과 대장장이도 같은 방식으로 그려요.</p>
+<p class="cap">상점 안은 게임 화면 그대로 보여주고, 상품 창을 옆에 띄워요. 큰 초상화 대신 캐릭터를 크게 보여줘요.</p>
 </div></section>
 
 <section class="band" id="grow"><div class="wrap">
@@ -316,7 +316,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <tr><td>아래 가운데</td><td>레벨, 경험치, 골드, 스킬 4칸(재사용 시간은 칸이 어둡게 차오름), 소모품 칸</td></tr>
 <tr><td>캐릭터 위</td><td>체력 줄. NPC는 이름과 할 일 아이콘</td></tr>
 </tbody></table></div>
-<p>창 디자인은 짙은 나무색 판에 금색 테두리, 글자는 도트 글꼴. 아이콘은 크림색 칸 안에 그려요.</p>
+<p>창 디자인은 양배추 용사단처럼 반투명한 어두운 판에 흰 테두리, 글자는 도트 글꼴이에요.</p>
 </div></section>
 
 <section class="band alt" id="mobile"><div class="wrap">
@@ -367,7 +367,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 
 <section class="band" id="open"><div class="wrap">
 <h2>정할 것</h2>
-<div class="ask"><b>1. 그림체</b>: 블록 캐릭터의 비율(머리 크기), 배경의 밝기와 세밀함이 원하시는 느낌인가요?</div>
+<div class="ask"><b>1. 그림체</b>: 양배추 용사단보다 확실히 나아진 느낌인가요? 캐릭터 크기, 배경 밀도, 색 밝기 중 고칠 곳이 있으면 알려 주세요.</div>
 <div class="ask"><b>2. 세 번째 지역</b>: 들판 → 숲 다음을 동굴로 했어요. 늪, 설원, 사막, 성 같은 다른 곳이 좋으면 바꿀게요.</div>
 <div class="ask"><b>3. 주인공 꾸미기</b>: 시작할 때 얼굴(눈·입)과 머리 색, 옷 색을 고르게 할까요?</div>
 <div class="ask"><b>4. 1단계 범위</b>: 위 '만드는 순서' 1단계부터 시작하면 될까요?</div>
@@ -377,7 +377,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <h2>참고와 출처</h2>
 <ul>
 <li>게임 구조 참고: 김's RPG(로블록스, 제작 김'studio). 지역별 추천 레벨, 퀘스트 따라 성장, 워프, 칭호·장신구라는 방식만 참고했어요. <a href="https://www.roblox.com/ko/games/86044338011065/s-RPG">게임 페이지</a></li>
-<li>캐릭터 느낌 참고: 보내 주신 로블록스 상점 직원 사진. 블록 몸이라는 느낌만 참고했고 로고와 그림은 쓰지 않았어요.</li>
+<li>그림체 기준: 양배추 용사단(사용자님의 이전 게임). 2등신 캐릭터, 풀밭, 흙벽 단차 지형의 느낌을 이어받아 새로 그렸어요.</li>
 <li>글꼴: Galmuri(이민서, SIL Open Font License 1.1). <a href="https://github.com/quiple/galmuri">github.com/quiple/galmuri</a></li>
 <li>이 문서의 모든 도트 그림은 코드로 직접 찍은 오리지널이에요.</li>
 </ul>

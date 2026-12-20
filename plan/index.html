@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>REBUILD 기획서</title>
-<meta name="claude:search" content="2D 탑다운 도트 판타지 오픈월드 액션 RPG 'REBUILD'의 기획서예요. 양배추 용사단 그림체의 작은 캐릭터가 맑은 낮의 마을과 들판·숲을 돌며 슬라임과 고블린을 잡고, 대장간에서 몸 부품을 갈아 끼우며 강해지는 게임의 기능, 조작, 화면 구조, 성장 체계를 정리하고 움직이는 도트 시안을 보여줘요.">
+<meta name="claude:search" content="2D 탑다운 도트 던전 액션 게임 REBUILD의 기획서예요. 삿갓 쓴 검객이 마을 메뉴에서 던전을 골라 들어가 방을 하나씩 뚫으며 슬라임과 고블린을 베고, 몸 부품을 주워 몸 모양 인벤토리에 갈아 끼워요. 움직이는 도트 전투 시안, 인벤토리 시안, 마을 화면, 손그림 던전 지도를 담았어요.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <style>
 :root{color-scheme:light;--bg:#f4f8ee;--bg2:#e6f1dc;--ink:#2b2233;--mut:#5e5a68;--grass:#3f9a40;--sky:#2f86c8;--gold:#c8862a;--red:#d9473a;--line:#cfdcc0;--card:#ffffff}
@@ -88,45 +88,62 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 .fs{right:22%;top:3%;font-size:1.3cqw;padding:.6cqw 1cqw}
 .lv{display:flex;height:22px;border-radius:6px;overflow:hidden;border:2px solid #3b2416;margin:8px 0 4px;font:12px Galmuri11,sans-serif;color:#fff}
 .lv span{display:grid;place-items:center}
+.inv{inset:5%;display:grid;grid-template-columns:42% 1fr;gap:2.4%;font-size:1.4cqw}
+.doll{position:relative;background:rgba(255,255,255,.04);border:.22cqw solid rgba(255,255,255,.35);border-radius:1cqw}
+.slot6{position:absolute;background:rgba(24,22,34,.9);border:.25cqw solid rgba(255,255,255,.45);border-radius:.6cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3cqw}
+.slot6 canvas{width:4.6cqw;image-rendering:pixelated}
+.slot6 span{font-size:1.15cqw;color:#cfc8e8}.slot6 i{font-style:normal;font-size:1cqw;color:#9a96aa}
+.slot6.head{left:36%;top:5%;width:28%;height:20%}
+.slot6.armL{left:6%;top:29%;width:20%;height:34%}.slot6.body{left:30%;top:29%;width:40%;height:34%}.slot6.armR{left:74%;top:29%;width:20%;height:34%;border-color:#c79bff;box-shadow:0 0 0 .3cqw rgba(199,155,255,.35)}
+.slot6.legL{left:22%;top:67%;width:24%;height:22%}.slot6.legR{left:54%;top:67%;width:24%;height:22%}
+.doll .stat{position:absolute;left:0;right:0;bottom:2%;text-align:center;font-size:1.05cqw;color:#cfc8e8}
+.list{position:relative;display:flex;flex-direction:column;gap:1.2cqw;padding-right:3.2cqw}
+.tabs{display:flex;gap:.6cqw;align-items:end}.tabs b{font-weight:400;padding:.6cqw 2cqw;border:.22cqw solid rgba(255,255,255,.35);border-bottom:0;border-radius:.6cqw .6cqw 0 0;color:#9a96aa;background:rgba(24,22,34,.7)}.tabs b.on{color:#fff;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.6)}.tabs em{margin-left:auto;font-style:normal;color:#9a96aa;font-size:1.1cqw}
+.rows{display:flex;flex-direction:column;gap:1cqw}
+.row2{display:grid;grid-template-columns:5.4cqw 1fr auto;gap:1cqw;align-items:center;background:rgba(24,22,34,.85);border:.22cqw solid rgba(255,255,255,.3);border-radius:.8cqw;padding:.9cqw 1.2cqw}
+.row2.sel{border-color:#c79bff;background:rgba(122,90,200,.18)}
+.row2 canvas{width:5cqw;image-rendering:pixelated;background:rgba(255,255,255,.06);border-radius:.4cqw}
+.row2 b{display:block;font-weight:400;color:#fff;font-size:1.4cqw}.row2 small{color:#a8a2c0;font-size:1.05cqw}
+.bar2{position:absolute;right:0;top:4.6cqw;bottom:0;width:1.6cqw;border:.22cqw solid rgba(255,255,255,.35);border-radius:1cqw}.bar2 i{position:absolute;left:15%;right:15%;top:4%;height:38%;background:rgba(255,255,255,.55);border-radius:1cqw}
+.g4{color:#c79bff!important}.g3{color:#8ac8ff!important}.g2{color:#9be07a!important}
+.hubm{right:3%;top:8%;width:26%;padding:1.2cqw 1.4cqw;display:flex;flex-direction:column;gap:.7cqw;font-size:1.45cqw}.hubm h4{margin:0 0 .4cqw;font-size:1.9cqw;color:#f2c94c;font-weight:400}.hubm b{font-weight:400;padding:.7cqw 1cqw;border:.2cqw solid rgba(255,255,255,.35);border-radius:.5cqw}.hubm b.go{background:rgba(216,42,64,.35);border-color:#ff8fa8}
 @media(max-width:600px){table{font-size:13px}}
 </style>
 </head>
 <body>
 <nav class="scroll" aria-label="목차">
-<a href="#sum">요약</a><a href="#battle">전투 시안</a><a href="#play">마을 화면</a><a href="#world">세계</a><a href="#town">마을</a><a href="#zones">지역</a><a href="#map">지도</a><a href="#combat">전투</a><a href="#parts">몸 부품</a><a href="#smith">대장간</a><a href="#shop">상점</a><a href="#grow">성장</a><a href="#quest">퀘스트</a><a href="#ui">화면 구조</a><a href="#mobile">모바일</a><a href="#tech">기술</a><a href="#order">만드는 순서</a><a href="#open">정할 것</a><a href="#src">출처</a>
+<a href="#sum">요약</a><a href="#battle">전투 시안</a><a href="#inv">인벤토리</a><a href="#play">마을</a><a href="#world">세계</a><a href="#town">마을</a><a href="#zones">던전</a><a href="#map">지도</a><a href="#combat">전투</a><a href="#parts">몸 부품</a><a href="#smith">대장간</a><a href="#shop">상점</a><a href="#grow">성장</a><a href="#quest">퀘스트</a><a href="#ui">화면 구조</a><a href="#mobile">모바일</a><a href="#tech">기술</a><a href="#order">만드는 순서</a><a href="#open">정할 것</a><a href="#src">출처</a>
 </nav>
 
 <section class="band hero" id="sum"><div class="wrap">
 <h1>REBUILD 기획서</h1>
-<p class="lead">양배추 용사단 그림체의 작은 모험가가 맑은 낮의 판타지 마을에서 출발해 들판과 숲을 누비며 슬라임과 고블린을 잡고, 대장간에서 몸 부품을 갈아 끼우며 강해지는 2D 탑다운 도트 오픈월드 액션 RPG예요.</p>
+<p class="lead">삿갓 쓴 검객이 마을에서 준비를 마치고 던전에 들어가, 방을 하나씩 뚫으며 몬스터를 베고 몸 부품을 주워 갈아 끼우는 2D 탑다운 도트 던전 액션 게임이에요. 살아서 나와야 주운 것을 가질 수 있어요.</p>
 <div class="grid">
 <div class="card"><h3>확정한 것</h3><ul>
-<li>맑은 낮의 전형적인 판타지 오픈월드</li>
-<li>그림체는 양배추 용사단 그대로(둥근 머리의 작은 2등신, 글자 하나 = 픽셀 하나로 찍는 도트), 세계는 김's RPG처럼 지역을 도는 오픈월드</li>
-<li>화면 해상도 640×360, 풀 언덕은 흙벽이 보이는 단차 지형</li>
-<li>마을(이장, 상점 주인, 대장장이, 경비병·모험가) + 지역 3개, 레벨 1~30</li>
-<li>실시간 액션 전투, 난이도 높게</li>
-<li>몸 부품이 스킬을 정하고, 대장간에서 불꽃 튀며 교체</li>
-<li>지역별 추천 레벨, 퀘스트 따라 성장, 워프, 칭호·장신구</li>
-<li>항상 보이는 메뉴, 죽으면 마을로 + 골드 일부 잃음</li>
+<li><b>던전 전용</b>: 마을은 메뉴 화면(던전 입장, 대장간, 상점, 창고)이고 게임은 던전 안에서 해요</li>
+<li><b>죽으면</b>: 그 판에 주운 것을 잃고 마을로. 레벨과 장착한 부품은 그대로. 층마다 나오는 귀환문으로 나가면 전부 가져가요</li>
+<li><b>인벤토리</b>: 왼쪽은 몸 모양 6칸(머리, 몸통, 왼팔, 오른팔, 왼다리, 오른다리), 오른쪽은 [부품][소모품] 탭과 목록, 스크롤</li>
+<li><b>그림체</b>: 양배추 용사단 그대로 더 세밀하게(16칸 캐릭터), 주인공은 삿갓·붉은 머리·쇠 오른팔의 검객</li>
+<li><b>전투</b>: 실시간 액션. 연속 베기, 대시 베기, 받아치기, 마무리 일격, HIT 연속 타격</li>
+<li>몸 부품이 스킬을 정하고 대장간에서 불꽃 튀며 교체·강화</li>
 <li>혼자 먼저, 멀티는 다음 업데이트, 대사 없이 연출로만</li>
 </ul></div>
 <div class="card"><h3>이번에 바뀐 점</h3><ul>
-<li><b>주인공</b>: 삿갓을 쓴 붉은 머리 검객으로 바꿨어요. 남보라 겉옷, 붉은 허리끈과 스카프, 짚신, 쇠로 된 오른팔(REBUILD의 몸 부품)에 칼을 들어요</li>
-<li><b>액션 강화</b>: 대시 잔상, 붉은 먹물 베기 궤적, 맞을 때 하얀 번쩍임과 넉백, 마무리 일격 화면 흔들림, 연속 타격 수</li>
-<li>캐릭터: 양배추 용사단 비율 그대로 16칸 너비로 키워 눈(흰 반짝임·눈동자 색), 머리결과 윤기, 옷 깃·주름, 신발 광택을 더 그린 방식으로 주인공·이장·상점 주인·대장장이·경비병·주민·고블린을 새로 찍음. 슬라임은 양배추 용사단 모양 그대로</li>
-<li>마을: 큰길과 세로길이 만나는 돌바닥 광장 한가운데 분수, 네 모서리 가로등, 북쪽에 이장의 큰 집(깃발)과 집 두 채, 남쪽에 시장 노점 세 칸(먹거리·물약·부품), 왼쪽 아래 대장간과 무기 걸이, 양배추 텃밭, 울타리</li>
-<li>모든 건물과 소품에 진한 테두리를 둘러 양배추 용사단처럼 또렷하게</li>
+<li><b>오픈월드 → 던전형</b>: 들판을 돌아다니는 대신 던전 입구를 골라 들어가요</li>
+<li><b>전투 시안을 던전 안으로</b>: 돌바닥, 벽돌 벽, 쇠창살 문, 일렁이는 횃불, 기둥, 상자</li>
+<li><b>인벤토리 시안 추가</b>: 보내 주신 스케치 배치 그대로</li>
+<li><b>마을은 메뉴 화면</b>: 마을 그림 위에 메뉴가 떠요</li>
+<li>팔·다리를 왼쪽·오른쪽 따로 끼워서, 양팔에 서로 다른 무기 팔을 달 수 있어요</li>
 </ul>
 <p class="note">아래 시안은 실제 게임과 같은 방식(코드로 찍은 도트)으로 그렸고 움직여요. 이름과 숫자는 모두 예시예요.</p></div>
 </div>
 </div></section>
 
 <section class="band" id="battle"><div class="wrap">
-<h2>시안 1. 전투: 삿갓 검객의 연속 베기</h2>
+<h2>시안 1. 던전 전투: 삿갓 검객의 연속 베기</h2>
 <div class="stage">
 <canvas data-scene="battle" aria-label="삿갓을 쓴 붉은 머리 검객이 잔상을 남기며 고블린 무리를 연달아 베고 고블린 족장에게 마무리 일격을 넣는 장면"></canvas>
-<div class="ui pnl zone" style="left:22%;padding:.6cqw 1.6cqw"><b style="font-size:2.2cqw">고블린 숲</b><em>추천 레벨 10 ~ 20</em></div>
+<div class="ui pnl zone" style="left:22%;padding:.6cqw 1.6cqw"><b style="font-size:2.2cqw">고블린 소굴 2층</b><em>방 3 / 6 · 추천 레벨 10 ~ 20</em></div>
 <div class="ui pnl hud">
 <div class="bars"><span>Lv 14</span><div class="bar"><i style="width:38%;background:linear-gradient(#ff8fa8,#d82a40)"></i></div><span style="color:#f2c94c">4,280 G</span></div>
 <div class="slots">
@@ -140,35 +157,43 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <p class="cap">대시로 파고들어 베기 → 다음 적으로 이어 대시 → 회전 베기 → 족장에게 마무리 일격. 맞는 순간 적이 하얗게 번쩍이고, 붉은 먹물이 튀고, 마무리에는 화면이 흔들려요. 오른쪽 위에 연속 타격 수(HIT)가 올라가요.</p>
 </div></section>
 
-<section class="band alt" id="play"><div class="wrap">
-<h2>시안 2. 마을에서 들판으로: 플레이 화면</h2>
-<div class="stage">
-<canvas data-scene="field" aria-label="마을과 들판이 이어진 낮의 오픈월드에서 주인공이 슬라임을 공격하는 장면"></canvas>
-<div class="ui pnl zone"><b>햇살 들판</b><i>마을 바로 옆 풀밭. 슬라임이 통통 뛰어다닌다.</i><em>추천 레벨 1 ~ 10</em></div>
-<div class="ui pnl quest"><b>퀘스트</b>슬라임 처치 <s>5 / 8</s><br>이장에게 보고 <s>0 / 1</s></div>
-<div class="ui menu">
-<div><canvas data-ic="bag"></canvas>가방</div><div><canvas data-ic="quest"></canvas>퀘스트</div><div><canvas data-ic="part"></canvas>부품</div><div><canvas data-ic="stat"></canvas>스탯</div><div><canvas data-ic="title"></canvas>칭호</div><div><canvas data-ic="warp"></canvas>워프</div><div><canvas data-ic="set"></canvas>설정</div>
+<section class="band alt" id="inv"><div class="wrap">
+<h2>시안 2. 인벤토리: 몸 모양 칸 + 목록</h2>
+<div class="stage" style="background:#1b1824">
+<div class="ui inv">
+<div class="doll">
+<div class="slot6 head"><canvas data-pt="head:#b8c4d6"></canvas><span>머리</span><i class="g2">보통</i></div>
+<div class="slot6 armL"><canvas data-pt="arm:#d8b070"></canvas><span>왼팔</span><i class="g3">튼튼</i></div>
+<div class="slot6 body"><canvas data-pt="body:#3a3a7a"></canvas><span>몸통</span><i class="g3">튼튼</i></div>
+<div class="slot6 armR"><canvas data-pt="arm:#b8c4d6"></canvas><span>오른팔</span><i class="g4">희귀</i></div>
+<div class="slot6 legL"><canvas data-pt="leg:#8a94a8"></canvas><span>왼다리</span><i>낡은</i></div>
+<div class="slot6 legR"><canvas data-pt="leg:#8a94a8"></canvas><span>오른다리</span><i>낡은</i></div>
+<div class="stat">공격 48 · 방어 22 · 속도 105% · 치명 12%</div>
 </div>
-<div class="ui pnl mm"><canvas data-mini></canvas><span>햇살 마을 · 햇살 들판</span></div>
+<div class="list">
+<div class="tabs"><b class="on">부품</b><b>소모품</b><em>12 / 30</em></div>
+<div class="rows">
+<div class="row2 sel"><canvas data-pt="arm:#e8304a"></canvas><div><b class="g4">희귀 붉은 칼날 팔 +3</b><small>Q 회전베기 · 공격 +14 · 치명 +6%</small></div><span class="up">▲ 6</span></div>
+<div class="row2"><canvas data-pt="leg:#6a4ad8"></canvas><div><b class="g3">튼튼한 그림자 다리 +1</b><small>대시 2번 · 속도 +8%</small></div><span class="up">▲ 속도</span></div>
+<div class="row2"><canvas data-pt="head:#d8b070"></canvas><div><b class="g2">보통 삿갓 머리</b><small>약점 표시 · 방어 +3</small></div><span class="dn">▼ 2</span></div>
+<div class="row2"><canvas data-pt="body:#8a5a34"></canvas><div><b>낡은 가죽 몸통</b><small>방어 +4</small></div><span class="dn">▼ 9</span></div>
+</div>
+<div class="bar2"><i></i></div>
+</div>
+</div>
+</div>
+<p class="cap">스케치처럼 왼쪽에 몸 모양으로 칸을 놓았어요(위 머리, 가운데 왼팔·몸통·오른팔, 아래 두 다리). 오른쪽은 [부품][소모품] 탭, 목록 줄, 오른쪽 끝 스크롤 막대예요. 목록에서 고르면 끼울 수 있는 칸이 빛나고, 지금 것과 비교한 숫자(▲▼)가 나와요. 던전 안에서는 끼울 수 없고, 가방에만 담겨요.</p>
+</div></section>
+<section class="band" id="play"><div class="wrap">
+<h2>시안 3. 마을: 던전에 들어가기 전 메뉴 화면</h2>
+<div class="stage">
+<canvas data-scene="hub" aria-label="햇살 마을 광장에 선 검객과 마을 메뉴"></canvas>
+<div class="ui pnl hubm"><h4>햇살 마을</h4><b class="go">던전 입장</b><b>대장간 · 부품 교체</b><b>상점</b><b>창고</b><b>의뢰 게시판</b></div>
 <div class="ui tag npc" style="left:44%;top:17.8%">이장</div>
 <div class="ui tag npc" style="left:46.6%;top:66.7%">상점 주인</div>
 <div class="ui tag npc" style="left:11.9%;top:81.1%">대장장이</div>
-<div class="ui tag" style="left:72.8%;top:50%">나 <em>Lv 7</em></div>
-<div class="ui tag" style="left:93.6%;top:45.3%">고블린 <em>Lv 9</em></div>
-<div class="ui pnl hud">
-<div class="bars"><span>Lv 7</span><div class="bar"><i style="width:64%;background:linear-gradient(#9be07a,#4f9a3c)"></i></div><span style="color:#f2c94c">1,513 G</span></div>
-<div class="slots">
-<div class="slot sk"><sup>Q</sup><div class="ico" style="background:#a9b4c4"></div><sub>팔</sub></div>
-<div class="slot sk"><sup>Spc</sup><div class="ico" style="background:#c8925a"></div><div class="cd"></div><sub>다리</sub></div>
-<div class="slot sk"><sup>R</sup><div class="ico" style="background:#3d7bd9"></div><sub>몸통</sub></div>
-<div class="slot sk"><sup>F</sup><div class="ico" style="background:#6c7384"></div><sub>막기</sub></div>
-<div class="slot it"><sup>1</sup><div class="ico" style="background:#e8453c"></div><sub>3</sub></div>
-<div class="slot it"><sup>2</sup><div class="ico" style="background:#5aa9f2"></div><sub>1</sub></div>
-<div class="slot"><sup>3</sup></div>
 </div>
-</div>
-</div>
-<p class="cap">캐릭터 하나가 약 16×20픽셀이에요(양배추 용사단보다 조금 크고 더 세밀). 마을과 들판 사이에 경계 화면이 없어요. 다리를 건너면 지역 이름이 뜨고 바로 싸움이 시작돼요. 머리 위 노란 느낌표는 퀘스트, 금화는 상점, 망치는 대장간 표시예요.</p>
+<p class="cap">마을에서는 싸우지 않아요. 메뉴를 고르면 주인공이 그 건물로 걸어가고 해당 창이 열려요. 마을 그림은 던전을 깰수록 조금씩 바뀌어요(새 노점, 구한 주민이 늘어남).</p>
 </div></section>
 
 <section class="band alt" id="world"><div class="wrap">
@@ -196,28 +221,35 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 </div></section>
 
 <section class="band alt" id="zones"><div class="wrap">
-<h2>지역: 마을에서 시작해 세 지역을 차례로 넘어요</h2>
-<div class="lv"><span style="flex:10;background:#6dbd4f">Lv 1~10 햇살 들판</span><span style="flex:10;background:#2e7d32">10~20 고블린 숲</span><span style="flex:10;background:#7d6a9a">20~30 메아리 동굴</span></div>
+<h2>던전: 층을 내려가며 방을 하나씩 뚫어요</h2>
+<div class="lv"><span style="flex:10;background:#4fc06a">Lv 1~10 슬라임 굴</span><span style="flex:10;background:#2e7d32">10~20 고블린 소굴</span><span style="flex:10;background:#7d6a9a">20~30 메아리 동굴</span></div>
 <div class="tw"><table>
-<thead><tr><th>지역</th><th>추천 레벨</th><th>모습과 장치</th><th>몬스터</th><th>보스</th></tr></thead>
+<thead><tr><th>던전</th><th>추천 레벨</th><th>층·방</th><th>몬스터</th><th>보스</th></tr></thead>
 <tbody>
-<tr><td><b>햇살 들판</b></td><td>1 ~ 10</td><td>마을 바로 옆 풀밭과 강, 나무 다리, 울타리 친 밭, 풍차 언덕. 풀숲 속 보물 상자.</td><td>초록·파랑 슬라임, 들쥐, 꿀벌, 정예 왕슬라임</td><td>거대 젤리왕: 몸을 나눠 작은 슬라임을 쏟아내요</td></tr>
-<tr><td><b>고블린 숲</b></td><td>10 ~ 20</td><td>키 큰 나무 사이 오솔길, 버섯 군락, 고블린 야영지(통나무 울타리, 모닥불), 덩굴 다리.</td><td>고블린, 고블린 궁수, 늑대, 독버섯, 정예 고블린 대장</td><td>고블린 족장: 부하를 부르고 큰 몽둥이로 땅을 내려쳐요</td></tr>
-<tr><td><b>메아리 동굴</b></td><td>20 ~ 30</td><td>빛나는 광석, 지하 호수, 무너지는 바닥, 광산 수레 길.</td><td>박쥐, 해골 병사, 바위 골렘, 정예 해골 기사</td><td>잠든 바위 거인: 동굴 천장을 무너뜨려요</td></tr>
+<tr><td><b>슬라임 굴</b></td><td>1 ~ 10</td><td>3층 × 방 5개</td><td>초록·파랑·빨강 슬라임, 박쥐, 정예 왕슬라임</td><td>거대 젤리왕: 몸을 나눠 작은 슬라임을 쏟아내요</td></tr>
+<tr><td><b>고블린 소굴</b></td><td>10 ~ 20</td><td>3층 × 방 6개</td><td>고블린, 고블린 궁수, 늑대, 정예 고블린 대장</td><td>고블린 족장: 부하를 부르고 몽둥이로 바닥을 내려쳐요</td></tr>
+<tr><td><b>메아리 동굴</b></td><td>20 ~ 30</td><td>4층 × 방 6개</td><td>해골 병사, 바위 골렘, 정예 해골 기사</td><td>잠든 바위 거인: 천장을 무너뜨려요</td></tr>
 </tbody></table></div>
-<h3>지역 하나에 들어 있는 것</h3>
+<h3>한 판의 흐름</h3>
+<div class="steps">
+<div><b>1. 방에 들어감</b>문이 쇠창살로 닫히고 적이 나와요</div>
+<div><b>2. 다 베면</b>문이 열리고 상자나 부품이 떨어져요</div>
+<div><b>3. 갈림길</b>다음 방 문 2~3개 중 고름(전투·보물·상인·휴식·정예)</div>
+<div><b>4. 층 끝</b>귀환문(나가면 다 가져감) 또는 계단(더 내려감)</div>
+<div><b>5. 마지막 층</b>보스를 잡으면 큰 보상과 다음 던전 해금</div>
+</div>
 <ul>
-<li>구역 3~4개: 입구, 사냥터, 숨은 곳, 보스 방. 모두 끊김 없이 이어져요</li>
-<li>워프 지점 2개: 처음 닿으면 열리고, 메뉴에서 바로 이동</li>
-<li>보물 상자 5~8개와 지역 수집품(칭호 조건)</li>
-<li>몬스터는 일정 시간 뒤 다시 나타나요. 정예는 5분, 보스는 하루 첫 처치에 큰 보상</li>
+<li>들어갈 때마다 방 배치와 적 조합이 바뀌어요</li>
+<li>죽으면 그 판에 주운 부품·재료를 잃어요. 레벨과 장착 부품은 그대로</li>
+<li>내려갈수록 보상이 좋아져서 '지금 나갈까, 더 내려갈까'를 고르게 돼요</li>
+<li>숨은 방: 금 간 벽을 베면 열리는 비밀 방</li>
 </ul>
 </div></section>
 
 <section class="band" id="map"><div class="wrap">
-<h2>월드 지도: 손으로 그린 지도처럼 지역이 이어져요</h2>
+<h2>던전 지도: 손으로 그린 지도에서 던전을 골라요</h2>
 <div class="stage" style="aspect-ratio:960/560;background:#fffdf6"><canvas data-map aria-label="손으로 그린 REBUILD 월드 지도. 햇살 마을, 햇살 들판, 고블린 숲, 메아리 동굴과 잠긴 다음 지역들" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
-<p class="cap">진한 선은 첫 버전 지역, 회색 점선은 다음 업데이트 지역이에요. 해골은 지역 보스예요. 게임 안의 지도 창도 이 손그림 느낌으로 그려요.</p>
+<p class="cap">마을의 [던전 입장]을 누르면 이 지도가 열려요. 진한 선은 첫 버전 던전, 회색 점선은 다음 업데이트 던전이에요. 해골은 보스예요.</p>
 <div class="grid" style="margin-top:16px">
 <div class="card"><h3>보내 주신 영상에서 가져온 것</h3><ul>
 <li><b>손그림 지도</b>로 지역을 먼저 짜고, 지역마다 분위기·몬스터·보스를 하나씩 정해요</li>
@@ -339,7 +371,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <div class="card"><h3>장신구</h3><p>칸 2개. 보스와 숨은 상자에서 나와요.</p><ul><li>슬라임 반지: 처치 시 5% 확률로 물약 획득</li><li>고블린 이빨 목걸이: 체력 30% 아래에서 공격 속도 +15%</li><li>네잎클로버: 상자에서 좋은 등급이 나올 확률 증가</li></ul></div>
 </div>
 <h3>죽었을 때</h3>
-<p>마지막으로 쓴 워프 지점(처음엔 마을 우물)에서 다시 일어나요. 경험치와 부품은 그대로, 가진 골드의 20%를 잃어요.</p>
+<p>마을에서 다시 일어나요. 그 판에 던전에서 주운 부품·재료·골드는 잃고, 레벨·경험치와 장착한 부품은 그대로예요. 층 끝의 귀환문으로 나오면 주운 것을 모두 가져가요.</p>
 </div></section>
 
 <section class="band alt" id="quest"><div class="wrap">
@@ -370,7 +402,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <section class="band alt" id="mobile"><div class="wrap">
 <h2>모바일: 엄지 두 개로 다 할 수 있게</h2>
 <div class="phone"><div class="stage">
-<canvas data-scene="field" aria-label="모바일 화면의 들판 장면"></canvas>
+<canvas data-scene="battle" aria-label="모바일 화면의 던전 전투 장면"></canvas>
 <div class="ui joy"><i></i></div>
 <div class="ui btns">
 <div style="right:0;bottom:0;width:46%;height:46%;font-size:2cqw">공격</div>
@@ -404,10 +436,10 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <section class="band alt" id="order"><div class="wrap">
 <h2>만드는 순서</h2>
 <div class="steps">
-<div><b>1단계</b>햇살 마을 + 들판 한 구역, 주인공, 슬라임, 전투 감각(피하기·막기·튕겨내기), 화면 구조</div>
-<div><b>2단계</b>NPC 4종, 대장간 교체 연출, 상점, 부품 12종, 저장</div>
-<div><b>3단계</b>햇살 들판 완성, 퀘스트, 워프, 거대 젤리왕</div>
-<div><b>4단계</b>고블린 숲, 칭호·장신구, 모바일 조작 다듬기</div>
+<div><b>1단계</b>슬라임 굴 1층(방 5개), 검객 주인공, 슬라임, 전투 감각(연속 베기·대시·받아치기·HIT), 던전 화면 구조</div>
+<div><b>2단계</b>마을 메뉴 화면, 인벤토리(몸 6칸 + 탭 목록), 대장간 교체 연출, 상점, 부품 12종, 저장</div>
+<div><b>3단계</b>슬라임 굴 완성(3층, 갈림길 방, 귀환문, 거대 젤리왕)</div>
+<div><b>4단계</b>고블린 소굴, 칭호·장신구, 모바일 조작 다듬기</div>
 <div><b>5단계</b>메아리 동굴, 최종 보스, 난이도 조정, 배포</div>
 </div>
 <p>단계가 끝날 때마다 GitHub Pages 주소로 바로 해 보실 수 있게 올려 드려요.</p>

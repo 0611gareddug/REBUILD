@@ -93,7 +93,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 </head>
 <body>
 <nav class="scroll" aria-label="목차">
-<a href="#sum">요약</a><a href="#play">플레이 화면</a><a href="#world">세계</a><a href="#town">마을</a><a href="#zones">지역</a><a href="#combat">전투</a><a href="#parts">몸 부품</a><a href="#smith">대장간</a><a href="#shop">상점</a><a href="#grow">성장</a><a href="#quest">퀘스트</a><a href="#ui">화면 구조</a><a href="#mobile">모바일</a><a href="#tech">기술</a><a href="#order">만드는 순서</a><a href="#open">정할 것</a><a href="#src">출처</a>
+<a href="#sum">요약</a><a href="#play">플레이 화면</a><a href="#world">세계</a><a href="#town">마을</a><a href="#zones">지역</a><a href="#map">지도</a><a href="#combat">전투</a><a href="#parts">몸 부품</a><a href="#smith">대장간</a><a href="#shop">상점</a><a href="#grow">성장</a><a href="#quest">퀘스트</a><a href="#ui">화면 구조</a><a href="#mobile">모바일</a><a href="#tech">기술</a><a href="#order">만드는 순서</a><a href="#open">정할 것</a><a href="#src">출처</a>
 </nav>
 
 <section class="band hero" id="sum"><div class="wrap">
@@ -112,7 +112,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <li>혼자 먼저, 멀티는 다음 업데이트, 대사 없이 연출로만</li>
 </ul></div>
 <div class="card"><h3>이번에 바뀐 점</h3><ul>
-<li>캐릭터: 양배추 용사단과 같은 방식(둥근 머리, 12칸 너비)으로 주인공·이장·상점 주인·대장장이·경비병·주민·고블린을 새로 찍음. 슬라임은 양배추 용사단 모양 그대로</li>
+<li>캐릭터: 양배추 용사단 비율 그대로 16칸 너비로 키워 눈(흰 반짝임·눈동자 색), 머리결과 윤기, 옷 깃·주름, 신발 광택을 더 그린 방식으로 주인공·이장·상점 주인·대장장이·경비병·주민·고블린을 새로 찍음. 슬라임은 양배추 용사단 모양 그대로</li>
 <li>마을: 큰길과 세로길이 만나는 돌바닥 광장 한가운데 분수, 네 모서리 가로등, 북쪽에 이장의 큰 집(깃발)과 집 두 채, 남쪽에 시장 노점 세 칸(먹거리·물약·부품), 왼쪽 아래 대장간과 무기 걸이, 양배추 텃밭, 울타리</li>
 <li>모든 건물과 소품에 진한 테두리를 둘러 양배추 용사단처럼 또렷하게</li>
 </ul>
@@ -130,11 +130,11 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <div><canvas data-ic="bag"></canvas>가방</div><div><canvas data-ic="quest"></canvas>퀘스트</div><div><canvas data-ic="part"></canvas>부품</div><div><canvas data-ic="stat"></canvas>스탯</div><div><canvas data-ic="title"></canvas>칭호</div><div><canvas data-ic="warp"></canvas>워프</div><div><canvas data-ic="set"></canvas>설정</div>
 </div>
 <div class="ui pnl mm"><canvas data-mini></canvas><span>햇살 마을 · 햇살 들판</span></div>
-<div class="ui tag npc" style="left:44%;top:20.6%">이장</div>
-<div class="ui tag npc" style="left:46.6%;top:69.4%">상점 주인</div>
-<div class="ui tag npc" style="left:11.9%;top:83.8%">대장장이</div>
-<div class="ui tag" style="left:72.8%;top:52.4%">나 <em>Lv 7</em></div>
-<div class="ui tag" style="left:93.6%;top:48%">고블린 <em>Lv 9</em></div>
+<div class="ui tag npc" style="left:44%;top:17.8%">이장</div>
+<div class="ui tag npc" style="left:46.6%;top:66.7%">상점 주인</div>
+<div class="ui tag npc" style="left:11.9%;top:81.1%">대장장이</div>
+<div class="ui tag" style="left:72.8%;top:50%">나 <em>Lv 7</em></div>
+<div class="ui tag" style="left:93.6%;top:45.3%">고블린 <em>Lv 9</em></div>
 <div class="ui pnl hud">
 <div class="bars"><span>Lv 7</span><div class="bar"><i style="width:64%;background:linear-gradient(#9be07a,#4f9a3c)"></i></div><span style="color:#f2c94c">1,513 G</span></div>
 <div class="slots">
@@ -148,7 +148,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 </div>
 </div>
 </div>
-<p class="cap">캐릭터 하나가 12×14픽셀(양배추 용사단과 같은 크기)이에요. 마을과 들판 사이에 경계 화면이 없어요. 다리를 건너면 지역 이름이 뜨고 바로 싸움이 시작돼요. 머리 위 노란 느낌표는 퀘스트, 금화는 상점, 망치는 대장간 표시예요.</p>
+<p class="cap">캐릭터 하나가 약 16×20픽셀이에요(양배추 용사단보다 조금 크고 더 세밀). 마을과 들판 사이에 경계 화면이 없어요. 다리를 건너면 지역 이름이 뜨고 바로 싸움이 시작돼요. 머리 위 노란 느낌표는 퀘스트, 금화는 상점, 망치는 대장간 표시예요.</p>
 </div></section>
 
 <section class="band alt" id="world"><div class="wrap">
@@ -194,6 +194,27 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 </ul>
 </div></section>
 
+<section class="band" id="map"><div class="wrap">
+<h2>월드 지도: 손으로 그린 지도처럼 지역이 이어져요</h2>
+<div class="stage" style="aspect-ratio:960/560;background:#fffdf6"><canvas data-map aria-label="손으로 그린 REBUILD 월드 지도. 햇살 마을, 햇살 들판, 고블린 숲, 메아리 동굴과 잠긴 다음 지역들" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
+<p class="cap">진한 선은 첫 버전 지역, 회색 점선은 다음 업데이트 지역이에요. 해골은 지역 보스예요. 게임 안의 지도 창도 이 손그림 느낌으로 그려요.</p>
+<div class="grid" style="margin-top:16px">
+<div class="card"><h3>보내 주신 영상에서 가져온 것</h3><ul>
+<li><b>손그림 지도</b>로 지역을 먼저 짜고, 지역마다 분위기·몬스터·보스를 하나씩 정해요</li>
+<li><b>숨은 지역 입구</b>: 바위 언덕처럼 길이 안 보이는 곳 뒤에 새 지역이 있어요</li>
+<li><b>업데이트로 지역 추가</b>: 지역 하나 + 보스 하나 + 새 무기 하나를 한 묶음으로 내요</li>
+<li><b>희귀 몬스터</b>: 특정 아이템을 들고 있으면 대신 나타나는 강한 변종(예: 황금 슬라임)</li>
+<li><b>장신구 칸 해금</b>: 특정 지역 보스를 잡으면 장신구 칸이 늘어나요</li>
+</ul></div>
+<div class="card"><h3>영상 속 실패에서 배운 것(피할 것)</h3><ul>
+<li><b>노가다 반복</b> → 같은 사냥을 오래 시키지 않도록 지역마다 퀘스트 흐름과 보스로 끊어요</li>
+<li><b>골드 인플레이션</b> → 강화·제작에 골드가 계속 빠져나가게 하고, 보스 보상은 재료 위주로</li>
+<li><b>콘텐츠 부족·긴 업데이트 간격</b> → 지역을 작게 쪼개 자주 추가하고, 단계마다 바로 해 볼 수 있게 올려요</li>
+<li><b>단조로운 전투</b> → 부품을 바꾸면 싸우는 방식이 바뀌게(팔·다리·몸통 스킬)</li>
+<li><b>완벽주의로 멈춤</b> → 1단계부터 작게 완성해서 계속 붙여요</li>
+</ul></div>
+</div>
+</div></section>
 <section class="band" id="combat"><div class="wrap">
 <h2>전투: 피하고, 막고, 부품 스킬로 끝내요</h2>
 <p>몬스터마다 공격 전에 신호(몸이 빨갛게 번쩍이거나 바닥에 경고 표시)를 주고, 그걸 보고 피하거나 막아야 살아남게 해요. 쉽지 않게 만들어요.</p>
@@ -375,7 +396,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <section class="band alt" id="src"><div class="wrap">
 <h2>참고와 출처</h2>
 <ul>
-<li>게임 구조 참고: 김's RPG(로블록스, 제작 김'studio). 지역별 추천 레벨, 퀘스트 따라 성장, 워프, 칭호·장신구라는 방식만 참고했어요. <a href="https://www.roblox.com/ko/games/86044338011065/s-RPG">게임 페이지</a></li>
+<li>게임 구조 참고: 김's RPG(로블록스, 제작 김'studio)와 보내 주신 개발 이야기 영상(손그림 지도, 업데이트 방식, 실패 사례). 지역별 추천 레벨, 퀘스트 따라 성장, 워프, 칭호·장신구라는 방식만 참고했어요. <a href="https://www.roblox.com/ko/games/86044338011065/s-RPG">게임 페이지</a></li>
 <li>그림체 기준: 양배추 용사단(사용자님의 이전 게임, github.com/0611gareddug/-). 캐릭터를 찍는 방식과 슬라임 모양을 이어받았어요.</li>
 <li>글꼴: Galmuri(이민서, SIL Open Font License 1.1). <a href="https://github.com/quiple/galmuri">github.com/quiple/galmuri</a></li>
 <li>이 문서의 모든 도트 그림은 코드로 직접 찍은 오리지널이에요.</li>

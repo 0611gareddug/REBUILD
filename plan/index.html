@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>REBUILD 기획서</title>
-<meta name="claude:search" content="2D 탑다운 도트 던전 액션 게임 REBUILD의 기획서예요. 삿갓 쓴 검객이 은신처에서 던전을 골라 들어가 방을 뚫으며 슬라임과 고블린을 베고, 몸 부품을 주워 몸 모양 인벤토리에 갈아 끼워요. 쇠 틀과 볼트로 된 기계식 테두리 안에 움직이는 도트 전투, 인벤토리, 은신처, 작업대, 상점 시안을 담았어요.">
+<meta name="claude:search" content="3D 로우폴리 2.5D 횡스크롤 오픈월드 액션 RPG REBUILD의 다시 짠 기획서예요. 삿갓 쓴 검객이 쇠사슬 낫을 걸어 날아다니고 적을 끌어당겨 베며, 마을과 들판·숲·동굴 지역을 추천 레벨에 따라 넘어가요. 움직이는 3D 시안(들판 액션, 마을), 몸 6칸 장비 인벤토리, 지역·조작·성장 설계를 담았어요.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <style>
-:root{color-scheme:light;--bg:#f4f8ee;--bg2:#e6f1dc;--ink:#2b2233;--mut:#5e5a68;--grass:#3f9a40;--sky:#2f86c8;--gold:#c8862a;--red:#d9473a;--line:#cfdcc0;--card:#ffffff}
+:root{color-scheme:light;--bg:#f4f8ee;--bg2:#e6f1dc;--ink:#2b2233;--mut:#5e5a68;--grass:#3f9a40;--sky:#2f86c8;--gold:#c8862a;--red:#d82a40;--line:#cfdcc0;--card:#fff}
 :root[data-theme=dark]{color-scheme:light}:root[data-theme=light]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Pretendard","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
@@ -19,75 +19,36 @@ p,li{max-width:72ch}
 .band{padding-block:clamp(28px,4vw,56px);padding-inline:max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
 .alt{background:var(--bg2)}
-.hero{background:#8fd2f2;background:linear-gradient(#8fd2f2,#c8ecff);border-bottom:6px solid #6dbd4f}
+.hero{background:linear-gradient(#9fd8f6,#d6f0ff);border-bottom:6px solid #6cc24a}
 .lead{font-size:18px}
-.scroll{overflow-x:auto;display:flex;gap:4px;padding:8px max(4vw,16px);background:#3b2416;white-space:nowrap}
-.scroll a{flex:none;color:#f3e7cf;text-decoration:none;padding:9px 12px;border-radius:6px;font-size:14px}
-.scroll a:hover,.scroll a:focus-visible{color:#fff;background:#5e3a22;outline:none}
+.scroll{overflow-x:auto;display:flex;gap:4px;padding:8px max(4vw,16px);background:#2a2438;white-space:nowrap}
+.scroll a{flex:none;color:#e8e4f6;text-decoration:none;padding:9px 12px;border-radius:6px;font-size:14px}
+.scroll a:hover,.scroll a:focus-visible{color:#fff;background:#4a4062;outline:none}
 a{color:var(--sky)}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:16px}
-.card{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:16px 18px}
-.card h3{margin-top:0}
+.card{background:var(--card);border:2px solid var(--line);border-radius:10px;padding:16px 18px}.card h3{margin-top:0}
 ul{padding-left:1.2em}li{margin:.2em 0}
-.k{display:inline-block;font-family:Galmuri11,monospace;font-size:13px;background:#fff;border:2px solid #8a5a34;border-bottom-width:4px;border-radius:5px;padding:0 7px;margin:0 2px}
+.k{display:inline-block;font-family:Galmuri11,monospace;font-size:13px;background:#fff;border:2px solid #5a4a6a;border-bottom-width:4px;border-radius:5px;padding:0 7px;margin:0 2px}
 .tw{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:15px;background:#fff;border-radius:8px;overflow:hidden}
-th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}
-th{background:#f0e6d2;color:#5e3a22;font-weight:600}
-.note{font-size:14px;color:var(--mut)}
-.ask{background:#fff;border:2px solid var(--line);border-left:6px solid var(--gold);border-radius:8px;padding:10px 14px;margin:10px 0}
-.cap{font-size:14px;color:var(--mut);margin:.6em 0 0}
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:14px 0}
-.steps div{background:#fff;border:2px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px}
-.steps b{display:block;color:var(--gold);font-family:Galmuri11,sans-serif}
-.g2{color:#3a8a3a}.g3{color:#2f86c8}.g4{color:#8a4fd0}.g5{color:#c8862a}
-/* 시안 무대 */
-.stage{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;background:#6dbd4f;border-radius:10px;overflow:hidden;border:4px solid #3b2416;box-shadow:0 6px 0 #2b1d14}
-.stage canvas[data-scene]{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-.ui{position:absolute;font-family:Galmuri11,sans-serif;color:#fffaf0;line-height:1.2;pointer-events:none}
-.pnl{background:rgba(24,22,34,.82);border:.22cqw solid rgba(255,255,255,.55);border-radius:.6cqw;box-shadow:0 0 0 .22cqw rgba(24,22,34,.6)}
-.zone{left:75%;top:2.4%;transform:translateX(-50%);text-align:center;padding:.8cqw 2.4cqw}
-.zone b{display:block;font-size:2.8cqw;color:#fff}
-.zone i{display:block;font-style:normal;font-size:1.45cqw;color:#f3e7cf;margin-top:.4cqw}
-.zone em{display:block;font-style:normal;font-size:1.4cqw;color:#9be07a;margin-top:.3cqw}
-.menu{left:1%;top:16%;display:flex;flex-direction:column;gap:.5cqw}
-.menu div{display:flex;flex-direction:column;align-items:center;font-size:1.05cqw;color:#fff;text-shadow:.1cqw .1cqw 0 #221a26,-.1cqw .1cqw 0 #221a26,.1cqw -.1cqw 0 #221a26,-.1cqw -.1cqw 0 #221a26}
-.menu canvas{width:3.2cqw;height:auto;image-rendering:pixelated;background:rgba(24,22,34,.78);border:.22cqw solid rgba(255,255,255,.55);border-radius:.6cqw;padding:.6cqw;box-sizing:content-box}
-.quest{right:1.2%;top:28%;font-size:1.35cqw;padding:.8cqw 1.1cqw}
-.quest b{color:#f2c94c;display:block;margin-bottom:.35cqw}
-.quest s{text-decoration:none;color:#9be07a}
-.mm{right:1.2%;bottom:3%;width:19cqw;padding:.3cqw}
-.mm canvas{width:100%;display:block;image-rendering:pixelated;border-radius:.3cqw}
-.mm span{display:block;font-size:1.1cqw;text-align:center;padding:.3cqw 0 .1cqw}
-.hud{left:50%;bottom:1.4%;transform:translateX(-50%);width:48%;display:grid;gap:.4cqw;padding:.5cqw .8cqw}
-.bars{display:grid;grid-template-columns:auto 1fr auto;gap:.8cqw;align-items:center;font-size:1.35cqw}
-.bar{height:1.25cqw;background:#2b1d14;border-radius:.3cqw;overflow:hidden;border:.18cqw solid #1a110b}
-.bar>i{display:block;height:100%}
-.slots{display:flex;gap:.55cqw;justify-content:center}
-.slot{width:3.7cqw;aspect-ratio:1;background:rgba(255,255,255,.08);border:.22cqw solid rgba(255,255,255,.35);border-radius:.5cqw;position:relative;font-size:1.05cqw;color:#fff}
-.slot.sk{border-color:#5ff0e6}.slot.it{border-color:#ff8a8a}
-.slot sup{position:absolute;left:.35cqw;top:.2cqw}
-.slot sub{position:absolute;right:.35cqw;bottom:.2cqw}
-.slot .ico{position:absolute;inset:26%;border-radius:.3cqw;border:.18cqw solid #221a26}
-.slot .cd{position:absolute;inset:auto 0 0 0;height:45%;background:rgba(59,36,22,.55)}
-.tag{font-size:1.1cqw;transform:translate(-50%,-100%);white-space:nowrap;color:#fff;text-shadow:.12cqw .12cqw 0 #2b1d2a,-.12cqw .12cqw 0 #2b1d2a,.12cqw -.12cqw 0 #2b1d2a,-.12cqw -.12cqw 0 #2b1d2a}
-.tag em{font-style:normal;color:#ffe066}
-.tag.npc{color:#f2c94c}
-.side{right:2.5%;top:6%;width:30%;padding:1.2cqw 1.5cqw;font-size:1.45cqw}
-.side h4{margin:0 0 .8cqw;font-size:1.9cqw;color:#f2c94c;font-weight:400}
-.side .row{display:flex;justify-content:space-between;align-items:center;gap:1cqw;padding:.38cqw 0;border-bottom:.15cqw dashed rgba(255,255,255,.2)}
-.side .row canvas{width:2.6cqw;image-rendering:pixelated;vertical-align:middle;margin-right:.6cqw}
+th,td{text-align:left;padding:9px 11px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#ece6f4;color:#4a3a5a;font-weight:600}
+.note{font-size:14px;color:var(--mut)}.cap{font-size:14px;color:var(--mut);margin:.6em 0 0}
+.ask{background:#fff;border:2px solid var(--line);border-left:6px solid var(--red);border-radius:8px;padding:10px 14px;margin:10px 0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:14px 0}.steps div{background:#fff;border:2px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px}.steps b{display:block;color:var(--red);font-family:Galmuri11,sans-serif}
+.stage{position:relative;width:100%;aspect-ratio:16/9;container-type:inline-size;background:#9fd8f6;border-radius:10px;overflow:hidden;border:4px solid #2a2438;box-shadow:0 6px 0 #1a1424}
+.stage canvas[data-3d]{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ui{position:absolute;font-family:Galmuri11,sans-serif;color:#fff;line-height:1.2;pointer-events:none}
+.pnl{background:rgba(24,22,34,.78);border:.22cqw solid rgba(255,255,255,.55);border-radius:.6cqw}
+.zone{left:50%;top:2.6%;transform:translateX(-50%);text-align:center;padding:.6cqw 2.2cqw}.zone b{display:block;font-size:2.6cqw}.zone em{display:block;font-style:normal;font-size:1.3cqw;color:#9be07a;margin-top:.3cqw}.zone i{display:block;font-style:normal;font-size:1.2cqw;color:#f3e7cf;margin-top:.3cqw}
+.quest{right:1.4%;top:3%;font-size:1.25cqw;padding:.7cqw 1cqw}.quest b{color:#f2c94c;display:block;margin-bottom:.3cqw}.quest s{text-decoration:none;color:#9be07a}
+.menu{left:1%;top:14%;display:flex;flex-direction:column;gap:.5cqw}.menu b{font-weight:400;font-size:1.05cqw;background:rgba(24,22,34,.78);border:.2cqw solid rgba(255,255,255,.5);border-radius:.5cqw;padding:.6cqw .7cqw;text-align:center;min-width:5.4cqw}
+.hud{left:50%;bottom:2%;transform:translateX(-50%);width:56%;display:grid;gap:.4cqw;padding:.5cqw .8cqw}
+.bars{display:grid;grid-template-columns:auto 1fr auto;gap:.8cqw;align-items:center;font-size:1.25cqw}.bar{height:1.1cqw;background:#2b1d14;border-radius:.3cqw;overflow:hidden;border:.18cqw solid #1a110b}.bar>i{display:block;height:100%}
+.slots{display:flex;gap:.5cqw;justify-content:center}.slot{width:4.6cqw;aspect-ratio:1;background:rgba(255,255,255,.08);border:.22cqw solid rgba(255,255,255,.35);border-radius:.5cqw;position:relative;font-size:.95cqw;color:#fff}.slot.sk{border-color:#ff8fa8}.slot sup{position:absolute;left:.3cqw;top:.2cqw}.slot sub{position:absolute;left:0;right:0;bottom:.2cqw;text-align:center}.slot .ico{position:absolute;inset:24% 26% 34%;border-radius:.3cqw;border:.18cqw solid #1a1424}.slot .cd{position:absolute;inset:auto 0 0 0;height:45%;background:rgba(0,0,0,.45)}
+.hit{right:12%;top:30%;font-size:4.6cqw;color:#ffe066;text-shadow:.3cqw .3cqw 0 #1a1424,-.15cqw -.15cqw 0 #1a1424;transition:opacity .2s}
+.hpn{font-size:1.2cqw}
 .up{color:#9be07a}.dn{color:#ff9a8a}
-.side .g3{color:#8ac8ff}.side .g2{color:#9be07a}
-.step{left:3%;bottom:4%;font-size:1.5cqw;padding:.6cqw 1.2cqw}
-.phone{max-width:820px;margin:0 auto;background:#2b2233;border-radius:36px;padding:14px 24px}
-.joy{left:5%;bottom:8%;width:16cqw;aspect-ratio:1;border-radius:50%;border:.5cqw solid rgba(255,250,240,.7);background:rgba(59,36,22,.35)}
-.joy i{position:absolute;left:30%;top:22%;width:40%;aspect-ratio:1;border-radius:50%;background:rgba(255,250,240,.85)}
-.btns{right:3%;bottom:5%;width:26cqw;aspect-ratio:1}
-.btns div{position:absolute;border-radius:50%;display:grid;place-items:center;font-size:1.6cqw;background:rgba(24,22,34,.6);border:.35cqw solid rgba(255,255,255,.7);color:#fff}
-.fs{right:22%;top:3%;font-size:1.3cqw;padding:.6cqw 1cqw}
-.lv{display:flex;height:22px;border-radius:6px;overflow:hidden;border:2px solid #3b2416;margin:8px 0 4px;font:12px Galmuri11,sans-serif;color:#fff}
-.lv span{display:grid;place-items:center}
+
 .inv{inset:5%;display:grid;grid-template-columns:42% 1fr;gap:2.4%;font-size:1.4cqw}
 .doll{position:relative;background:rgba(255,255,255,.04);border:.22cqw solid rgba(255,255,255,.35);border-radius:1cqw}
 .slot6{position:absolute;background:rgba(24,22,34,.9);border:.25cqw solid rgba(255,255,255,.45);border-radius:.6cqw;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3cqw}
@@ -106,67 +67,67 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 .row2 b{display:block;font-weight:400;color:#fff;font-size:1.4cqw}.row2 small{color:#a8a2c0;font-size:1.05cqw}
 .bar2{position:absolute;right:0;top:4.6cqw;bottom:0;width:1.6cqw;border:.22cqw solid rgba(255,255,255,.35);border-radius:1cqw}.bar2 i{position:absolute;left:15%;right:15%;top:4%;height:38%;background:rgba(255,255,255,.55);border-radius:1cqw}
 .g4{color:#c79bff!important}.g3{color:#8ac8ff!important}.g2{color:#9be07a!important}
-.hubm{right:3%;top:8%;width:26%;padding:1.2cqw 1.4cqw;display:flex;flex-direction:column;gap:.7cqw;font-size:1.45cqw}.hubm h4{margin:0 0 .4cqw;font-size:1.9cqw;color:#f2c94c;font-weight:400}.hubm b{font-weight:400;padding:.7cqw 1cqw;border:.2cqw solid rgba(255,255,255,.35);border-radius:.5cqw}.hubm b.go{background:rgba(216,42,64,.35);border-color:#ff8fa8}
-.mech{position:relative;container-type:inline-size;padding:1.6cqw 1.6cqw 2.8cqw;background:linear-gradient(#34333e,#26252e);border-radius:10px;box-shadow:inset 0 0 0 2px #55546a,inset 0 0 0 4px #17161d,0 6px 0 #111}
-.mech::before{content:"";position:absolute;left:10%;right:10%;top:.35cqw;height:.75cqw;border-radius:.4cqw;background:repeating-linear-gradient(90deg,transparent 0 9cqw,#1d1c24 9cqw 9.6cqw,#8c8ba0 9.6cqw 10.2cqw,#1d1c24 10.2cqw 10.8cqw),linear-gradient(#a6a5b8,#5c5b6e 55%,#3a3946)}
-.mech::after{content:"";position:absolute;inset:.45cqw;pointer-events:none;background:radial-gradient(circle at 0 0,#b8b7c8 .3cqw,#3a3946 .4cqw .55cqw,transparent .6cqw) top left/1.2cqw 1.2cqw no-repeat,radial-gradient(circle at 100% 0,#b8b7c8 .3cqw,#3a3946 .4cqw .55cqw,transparent .6cqw) top right/1.2cqw 1.2cqw no-repeat,radial-gradient(circle at 0 100%,#b8b7c8 .3cqw,#3a3946 .4cqw .55cqw,transparent .6cqw) bottom left/1.2cqw 1.2cqw no-repeat,radial-gradient(circle at 100% 100%,#b8b7c8 .3cqw,#3a3946 .4cqw .55cqw,transparent .6cqw) bottom right/1.2cqw 1.2cqw no-repeat}
-.mech .stage{border:.25cqw solid #121118;border-radius:0;box-shadow:0 0 0 .3cqw #4a4958}
-.mech>.clamp{position:absolute;top:30%;bottom:30%;width:.7cqw;border-radius:.3cqw;background:repeating-linear-gradient(#1d1c24 0 .5cqw,#8c8ba0 .5cqw 1cqw,#4a4958 1cqw 4cqw)}
-.mk{position:absolute;right:2.2cqw;bottom:.55cqw;display:flex;gap:.45cqw;align-items:center;font:1.05cqw Galmuri11,sans-serif;color:#c8c7d6}
-.mk span{border:.15cqw solid #8a899c;background:#3a3946;padding:0 .45cqw;margin-left:.5cqw}
+.lv{display:flex;height:22px;border-radius:6px;overflow:hidden;border:2px solid #2a2438;margin:8px 0 4px;font:12px Galmuri11,sans-serif;color:#fff}.lv span{display:grid;place-items:center}
 @media(max-width:600px){table{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<nav class="scroll" aria-label="목차">
-<a href="#sum">요약</a><a href="#battle">전투 시안</a><a href="#inv">인벤토리</a><a href="#play">기기 프레임</a><a href="#world">세계</a><a href="#zones">던전</a><a href="#map">지도</a><a href="#combat">전투</a><a href="#parts">몸 부품</a><a href="#smith">대장간</a><a href="#shop">상점</a><a href="#grow">성장</a><a href="#quest">퀘스트</a><a href="#ui">화면 구조</a><a href="#mobile">모바일</a><a href="#tech">기술</a><a href="#order">만드는 순서</a><a href="#open">정할 것</a><a href="#src">출처</a>
-</nav>
+<nav class="scroll" aria-label="목차"><a href="#sum">요약</a><a href="#act">들판 액션</a><a href="#town">마을</a><a href="#inv">장비</a><a href="#chain">사슬 낫</a><a href="#world">세계·지역</a><a href="#combat">전투</a><a href="#gear">장비 6칸</a><a href="#grow">성장</a><a href="#ctrl">조작</a><a href="#tech">기술</a><a href="#order">만드는 순서</a><a href="#open">정할 것</a><a href="#src">출처</a></nav>
 
 <section class="band hero" id="sum"><div class="wrap">
 <h1>REBUILD 기획서</h1>
-<p class="lead">삿갓 쓴 검객이 기기 프레임 화면(폰 메뉴)에서 준비를 마치고 던전에 들어가, 방을 하나씩 뚫으며 몬스터를 베고 몸 부품을 주워 갈아 끼우는 2D 탑다운 도트 던전 액션 게임이에요. 살아서 나와야 주운 것을 가질 수 있어요.</p>
+<p class="lead">삿갓 쓴 검객이 쇠사슬 낫을 나무와 고리에 걸어 날아다니고, 적에게 걸어 끌려가며 베는 3D 로우폴리 2.5D 횡스크롤 오픈월드 액션 RPG예요. 마을에서 퀘스트를 받고, 추천 레벨이 다른 지역을 차례로 넘어가며 기계 팔·다리 같은 장비를 모아 강해져요.</p>
 <div class="grid">
-<div class="card"><h3>확정한 것</h3><ul>
-<li><b>던전 전용</b>: 마을은 없어요. 던전 밖은 은신처 메뉴 화면(던전 입장·부품·작업대·상점·저장·옵션)이에요</li>
-<li><b>죽으면</b>: 그 판에 주운 것을 잃고 은신처로. 레벨과 장착한 부품은 그대로. 층마다 나오는 귀환문으로 나가면 전부 가져가요</li>
-<li><b>인벤토리</b>: 왼쪽은 몸 모양 6칸(머리, 몸통, 왼팔, 오른팔, 왼다리, 오른다리), 오른쪽은 [부품][소모품] 탭과 목록, 스크롤</li>
-<li><b>그림체</b>: 양배추 용사단 그대로 더 세밀하게(16칸 캐릭터), 주인공은 삿갓·붉은 머리·쇠 오른팔의 검객</li>
-<li><b>전투</b>: 실시간 액션. 연속 베기, 대시 베기, 받아치기, 마무리 일격, HIT 연속 타격</li>
-<li>몸 부품이 스킬을 정하고 대장간에서 불꽃 튀며 교체·강화</li>
-<li>혼자 먼저, 멀티는 다음 업데이트, 대사 없이 연출로만</li>
+<div class="card"><h3>다시 정한 것</h3><ul>
+<li><b>구조</b>: 김's RPG식 오픈월드(마을·NPC, 지역별 추천 레벨, 퀘스트·워프·칭호)</li>
+<li><b>그림</b>: 3D 로우폴리, 옆에서 보는 2.5D 횡스크롤(깊이가 있는 옆모습)</li>
+<li><b>세계</b>: 서양 판타지(마을, 들판, 숲, 동굴, 슬라임, 고블린)</li>
+<li><b>액션</b>: 산나비처럼 줄에 매달려 날아다니는 손맛을 <b>쇠사슬 낫</b>으로</li>
+<li><b>주인공</b>: 삿갓 검객(사람). 사이보그가 아니에요</li>
+<li><b>장비</b>: 몸 6칸(머리·몸통·양팔·양다리)에 기계 팔·기계 다리 같은 장비를 껴요</li>
+<li><b>살린 것</b>: 삿갓 검객, 액션 연출(연속 베기·잔상·HIT), 몸 6칸 인벤토리</li>
 </ul></div>
-<div class="card"><h3>이번에 바뀐 점</h3><ul>
-<li><b>오픈월드 → 던전형</b>: 들판을 돌아다니는 대신 던전 입구를 골라 들어가요</li>
-<li><b>전투 시안을 던전 안으로</b>: 돌바닥, 벽돌 벽, 쇠창살 문, 일렁이는 횃불, 기둥, 상자</li>
-<li><b>인벤토리 시안 추가</b>: 보내 주신 스케치 배치 그대로</li>
-<li><b>마을 삭제 → 은신처</b>, 그리고 모든 화면을 DIAL-ogue식 <b>기계 테두리</b>(쇠 틀, 볼트, 위쪽 파이프, 아래 단축키 줄)로 감쌌어요. 게임 UI는 그대로예요</li>
-<li>팔·다리를 왼쪽·오른쪽 따로 끼워서, 양팔에 서로 다른 무기 팔을 달 수 있어요</li>
+<div class="card"><h3>바뀐 점</h3><ul>
+<li>도트 탑다운 → 3D 로우폴리 옆모습</li>
+<li>던전 전용 → 다시 오픈월드(마을이 돌아옴)</li>
+<li>기계식 테두리와 폰 메뉴는 뺐어요</li>
+<li>주인공 몸에서 쇠 팔을 뺐어요. 기계 팔은 끼우는 장비예요</li>
 </ul>
-<p class="note">아래 시안은 실제 게임과 같은 방식(코드로 찍은 도트)으로 그렸고 움직여요. 이름과 숫자는 모두 예시예요.</p></div>
+<p class="note">아래 3D 시안은 실제 게임과 같은 방식(Three.js, 코드로 만든 모델)으로 움직여요. 이름과 숫자는 모두 예시예요.</p></div>
+</div></div></section>
+
+<section class="band" id="act"><div class="wrap">
+<h2>시안 1. 들판 액션: 사슬 낫으로 날아 베기</h2>
+<div class="stage"><canvas data-3d="field" aria-label="삿갓 검객이 쇠사슬 낫을 고리에 걸어 크게 흔들려 날아가고, 고블린에게 사슬을 걸어 끌려가며 베고, 슬라임을 연달아 베는 3D 장면"></canvas>
+<div class="ui pnl zone"><b>햇살 들판</b><i>마을 옆 풀밭. 슬라임이 통통 뛰어다닌다.</i><em>추천 레벨 1 ~ 10</em></div>
+<div class="ui pnl quest"><b>퀘스트</b>슬라임 처치 <s>5 / 8</s><br>이장에게 보고 <s>0 / 1</s></div>
+<div class="ui menu"><b>가방</b><b>퀘스트</b><b>장비</b><b>스탯</b><b>칭호</b><b>워프</b><b>설정</b></div>
+<div class="ui hit" data-hud-hit></div>
+<div class="ui pnl hud"><div class="bars"><span>Lv 7</span><div class="bar"><i style="width:64%;background:linear-gradient(#9be07a,#4f9a3c)"></i></div><span style="color:#f2c94c">1,513 G</span></div>
+<div class="slots"><div class="slot sk"><sup>우클릭</sup><div class="ico" style="background:#8a94a8"></div><sub>사슬</sub></div><div class="slot sk"><sup>좌클릭</sup><div class="ico" style="background:#eef3fa"></div><sub>베기</sub></div><div class="slot sk"><sup>Shift</sup><div class="ico" style="background:#6a4ad8"></div><div class="cd"></div><sub>대시</sub></div><div class="slot sk"><sup>F</sup><div class="ico" style="background:#d8b070"></div><sub>받아치기</sub></div><div class="slot"><sup>1</sup><div class="ico" style="background:#e8453c"></div><sub>물약</sub></div></div></div>
 </div>
+<p class="cap">달려가다 → 우클릭으로 사슬 낫을 고리에 걸고 → 크게 흔들려 날아오름 → 공중에서 고블린에게 사슬을 걸어 끌려가며 베기 → 이어서 대시로 슬라임 연속 베기. 맞는 적은 튕겨 날아가고 파편이 튀며, 오른쪽에 HIT 수가 올라가요. 카메라는 옆에서 따라가고 뒤로 산·언덕·구름이 겹겹이 보여요.</p>
 </div></section>
 
-<section class="band" id="battle"><div class="wrap">
-<h2>시안 1. 던전 전투: 삿갓 검객의 연속 베기</h2>
-<div class="mech"><div class="stage">
-<canvas data-scene="battle" aria-label="삿갓을 쓴 붉은 머리 검객이 잔상을 남기며 고블린 무리를 연달아 베고 고블린 족장에게 마무리 일격을 넣는 장면"></canvas>
-<div class="ui pnl zone" style="left:22%;padding:.6cqw 1.6cqw"><b style="font-size:2.2cqw">고블린 소굴 2층</b><em>방 3 / 6 · 추천 레벨 10 ~ 20</em></div>
-<div class="ui pnl hud">
-<div class="bars"><span>Lv 14</span><div class="bar"><i style="width:38%;background:linear-gradient(#ff8fa8,#d82a40)"></i></div><span style="color:#f2c94c">4,280 G</span></div>
-<div class="slots">
-<div class="slot sk"><sup>Q</sup><div class="ico" style="background:#e8304a"></div><sub>베기</sub></div>
-<div class="slot sk"><sup>Spc</sup><div class="ico" style="background:#6a4ad8"></div><div class="cd"></div><sub>대시</sub></div>
-<div class="slot sk"><sup>R</sup><div class="ico" style="background:#3a3a7a"></div><sub>몸통</sub></div>
-<div class="slot sk"><sup>F</sup><div class="ico" style="background:#d8b070"></div><sub>받아치기</sub></div>
-<div class="slot it"><sup>1</sup><div class="ico" style="background:#e8453c"></div><sub>3</sub></div>
-</div></div>
-</div><i class="clamp" style="left:.45cqw"></i><i class="clamp" style="right:.45cqw"></i><div class="mk"><span>Tab</span>메뉴<span>I</span>부품<span>M</span>지도<span>Esc</span>옵션</div></div>
-<p class="cap">대시로 파고들어 베기 → 다음 적으로 이어 대시 → 회전 베기 → 족장에게 마무리 일격. 맞는 순간 적이 하얗게 번쩍이고, 붉은 먹물이 튀고, 마무리에는 화면이 흔들려요. 오른쪽 위에 연속 타격 수(HIT)가 올라가요.</p>
+<section class="band alt" id="town"><div class="wrap">
+<h2>시안 2. 마을: 퀘스트를 받고 준비하는 곳</h2>
+<div class="stage"><canvas data-3d="town" aria-label="3D 로우폴리 마을을 검객이 걸어가고 이장·상점 주인·대장장이·경비병·주민이 서 있는 장면"></canvas>
+<div class="ui pnl zone"><b>햇살 마을</b><em>안전 지대</em></div>
+</div>
+<p class="cap">집 네 채, 우물, 노점 두 칸, 가로등, 울타리, 마을 입구 아치. NPC 머리 위에 이름과 할 일 표시(노란 마름모 = 퀘스트, 금빛 = 상점, 회색 = 대장간)가 떠요. 마을 안에서는 싸울 수 없어요.</p>
+<div class="tw" style="margin-top:14px"><table><thead><tr><th>NPC</th><th>하는 일</th></tr></thead><tbody>
+<tr><td><b>이장</b></td><td>이야기 퀘스트, 보스를 잡으면 다음 지역 길을 열어 줘요</td></tr>
+<tr><td><b>상점 주인</b></td><td>물약·소모품·기본 장비를 팔고 주운 물건을 사 줘요</td></tr>
+<tr><td><b>대장장이</b></td><td>장비 강화·제작, 기계 팔·다리를 끼우고 빼 줘요(불꽃 튀는 연출)</td></tr>
+<tr><td><b>경비병</b></td><td>게시판 의뢰(사냥·수집)</td></tr>
+<tr><td><b>주민</b></td><td>숨은 퀘스트 힌트를 몸짓으로 알려 줘요</td></tr>
+</tbody></table></div>
 </div></section>
 
-<section class="band alt" id="inv"><div class="wrap">
-<h2>시안 2. 인벤토리: 몸 모양 칸 + 목록</h2>
-<div class="mech"><div class="stage" style="background:#1b1824">
+<section class="band" id="inv"><div class="wrap">
+<h2>시안 3. 장비 창: 몸 6칸 + 목록</h2>
+<div class="stage" style="background:#1b1824;border-color:#2a2438">
 <div class="ui inv">
 <div class="doll">
 <div class="slot6 head"><canvas data-pt="head:#b8c4d6"></canvas><span>머리</span><i class="g2">보통</i></div>
@@ -180,282 +141,133 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <div class="list">
 <div class="tabs"><b class="on">부품</b><b>소모품</b><em>12 / 30</em></div>
 <div class="rows">
-<div class="row2 sel"><canvas data-pt="arm:#e8304a"></canvas><div><b class="g4">희귀 붉은 칼날 팔 +3</b><small>Q 회전베기 · 공격 +14 · 치명 +6%</small></div><span class="up">▲ 6</span></div>
-<div class="row2"><canvas data-pt="leg:#6a4ad8"></canvas><div><b class="g3">튼튼한 그림자 다리 +1</b><small>대시 2번 · 속도 +8%</small></div><span class="up">▲ 속도</span></div>
-<div class="row2"><canvas data-pt="head:#d8b070"></canvas><div><b class="g2">보통 삿갓 머리</b><small>약점 표시 · 방어 +3</small></div><span class="dn">▼ 2</span></div>
-<div class="row2"><canvas data-pt="body:#8a5a34"></canvas><div><b>낡은 가죽 몸통</b><small>방어 +4</small></div><span class="dn">▼ 9</span></div>
+<div class="row2 sel"><canvas data-pt="arm:#e8304a"></canvas><div><b class="g4">희귀 붉은 기계 팔 +3</b><small>사슬 낫 감기 공격 · 공격 +14 · 치명 +6%</small></div><span class="up">▲ 6</span></div>
+<div class="row2"><canvas data-pt="leg:#6a4ad8"></canvas><div><b class="g3">튼튼한 그림자 기계 다리 +1</b><small>공중 대시 2번 · 속도 +8%</small></div><span class="up">▲ 속도</span></div>
+<div class="row2"><canvas data-pt="head:#d8b070"></canvas><div><b class="g2">보통 삿갓</b><small>약점 표시 · 방어 +3</small></div><span class="dn">▼ 2</span></div>
+<div class="row2"><canvas data-pt="body:#8a5a34"></canvas><div><b>낡은 가죽 갑옷</b><small>방어 +4</small></div><span class="dn">▼ 9</span></div>
 </div>
 <div class="bar2"><i></i></div>
 </div>
 </div>
-</div><i class="clamp" style="left:.45cqw"></i><i class="clamp" style="right:.45cqw"></i><div class="mk"><span>Tab</span>메뉴<span>I</span>부품<span>M</span>지도<span>Esc</span>옵션</div></div>
-<p class="cap">스케치처럼 왼쪽에 몸 모양으로 칸을 놓았어요(위 머리, 가운데 왼팔·몸통·오른팔, 아래 두 다리). 오른쪽은 [부품][소모품] 탭, 목록 줄, 오른쪽 끝 스크롤 막대예요. 목록에서 고르면 끼울 수 있는 칸이 빛나고, 지금 것과 비교한 숫자(▲▼)가 나와요. 던전 안에서는 끼울 수 없고, 가방에만 담겨요.</p>
-</div></section>
-<section class="band" id="play"><div class="wrap">
-<h2>시안 3. 은신처: 던전 밖 메뉴 화면</h2>
-<div class="mech"><div class="stage" style="aspect-ratio:16/9">
-<canvas data-scene="hide" aria-label="은신처에 선 삿갓 검객과 메뉴"></canvas>
-<div class="ui pnl hubm"><h4>은신처</h4><b class="go">던전 입장</b><b>부품 · 인벤토리</b><b>작업대 · 부품 교체</b><b>상점</b><b>저장</b><b>옵션</b></div>
-</div><i class="clamp" style="left:.45cqw"></i><i class="clamp" style="right:.45cqw"></i><div class="mk"><span>Tab</span>메뉴<span>I</span>부품<span>M</span>지도<span>Esc</span>옵션</div></div>
-<p class="cap">마을 대신 은신처 한 칸이 거점이에요. 메뉴는 게임 안 다른 창과 같은 반투명 어두운 판 그대로예요. [던전 입장]을 누르면 손그림 던전 지도가 열려요.</p>
+
+</div>
+<p class="cap">보내 주신 스케치 배치 그대로예요. 왼쪽은 머리, 왼팔·몸통·오른팔, 왼다리·오른다리 6칸. 오른쪽은 [부품][소모품] 탭, 목록, 스크롤. 기계 팔·기계 다리는 갑옷처럼 몸 위에 차는 장비라 주인공은 사람 모습 그대로예요.</p>
 </div></section>
 
-<section class="band alt" id="world"><div class="wrap">
-<h2>세계: 전형적인 판타지, 그리고 갈아 끼우는 몸</h2>
-<p>슬라임, 고블린, 늑대, 해골이 사는 평화로운 판타지 대륙이에요. 주인공은 큰 부상으로 몸 일부를 잃은 모험가이고, 떠돌이 기술자가 쇠로 된 팔을 만들어 붙여 준 날부터 이야기가 시작돼요. 몬스터와 보스에게서 나온 재료로 새 부품을 만들어 몸을 다시 지으며(REBUILD) 더 먼 지역으로 나아가요.</p>
+<section class="band alt" id="chain"><div class="wrap">
+<h2>쇠사슬 낫: 산나비 같은 줄 액션</h2>
 <div class="grid">
-<div class="card"><h3>색</h3><p>밝은 풀빛, 하늘색 강, 따뜻한 나무색 집, 빨강·파랑·주황 지붕. 해는 왼쪽 위에 있고 모든 물체가 오른쪽 아래로 옅은 그림자를 드리워요. 탁한 색은 쓰지 않아요.</p></div>
-<div class="card"><h3>캐릭터</h3><p>주인공은 삿갓 쓴 떠돌이 검객이에요. 양배추 용사단처럼 둥근 머리의 작은 2등신이에요. 머리 모양만 봐도 역할이 보여요. 이장은 흰 머리와 수염, 상점 주인은 빨간 모자와 앞치마, 대장장이는 빨간 두건과 수염, 경비병은 깃털 투구, 마법사는 보라 두건이에요. 주인공 오른손은 쇠 팔이라 회색으로 보여요.</p></div>
-<div class="card"><h3>이야기 전하는 법</h3><p>대사는 없어요. NPC 머리 위 아이콘, 표정과 몸짓, 지역에 들어갈 때 뜨는 이름과 한 줄 설명, 보스 등장 장면으로 이야기를 풀어요.</p></div>
+<div class="card"><h3>걸고 날기</h3><ul><li>우클릭을 누르고 있으면 사슬 낫을 조준 방향으로 던져 고리·나무 가지·바위 틈에 걸어요</li><li>걸린 동안 좌우로 흔들리고, 놓는 순간의 속도로 날아가요</li><li>공중에서 다시 던져 연속으로 옮겨 다닐 수 있어요</li><li>걸 수 있는 곳은 청록빛으로 반짝여요</li></ul></div>
+<div class="card"><h3>적에게 걸기</h3><ul><li>작은 적: 사슬로 끌어와 바로 베기</li><li>큰 적: 내가 적에게 끌려가며 베기(돌진 베기)</li><li>방패 든 적: 사슬로 방패를 낚아채 벗기기</li><li>날아다니는 적: 걸어서 땅으로 내리꽂기</li></ul></div>
+<div class="card"><h3>손맛</h3><ul><li>걸리는 순간 짧은 멈춤과 '찰칵' 소리</li><li>흔들릴 때 바람 소리와 스카프 휘날림</li><li>끌려가며 벨 때 잔상과 파편, HIT 수 증가</li><li>땅에 닿지 않고 이어 가면 HIT가 끊기지 않아요</li></ul></div>
 </div>
+<p class="note">산나비(Wonder Potion)의 줄 액션 '방식'만 참고했어요. 캐릭터·그림·소리는 쓰지 않고 모두 새로 만들어요.</p>
 </div></section>
 
-
-
-<section class="band alt" id="zones"><div class="wrap">
-<h2>던전: 층을 내려가며 방을 하나씩 뚫어요</h2>
-<div class="lv"><span style="flex:10;background:#4fc06a">Lv 1~10 슬라임 굴</span><span style="flex:10;background:#2e7d32">10~20 고블린 소굴</span><span style="flex:10;background:#7d6a9a">20~30 메아리 동굴</span></div>
-<div class="tw"><table>
-<thead><tr><th>던전</th><th>추천 레벨</th><th>층·방</th><th>몬스터</th><th>보스</th></tr></thead>
-<tbody>
-<tr><td><b>슬라임 굴</b></td><td>1 ~ 10</td><td>3층 × 방 5개</td><td>초록·파랑·빨강 슬라임, 박쥐, 정예 왕슬라임</td><td>거대 젤리왕: 몸을 나눠 작은 슬라임을 쏟아내요</td></tr>
-<tr><td><b>고블린 소굴</b></td><td>10 ~ 20</td><td>3층 × 방 6개</td><td>고블린, 고블린 궁수, 늑대, 정예 고블린 대장</td><td>고블린 족장: 부하를 부르고 몽둥이로 바닥을 내려쳐요</td></tr>
-<tr><td><b>메아리 동굴</b></td><td>20 ~ 30</td><td>4층 × 방 6개</td><td>해골 병사, 바위 골렘, 정예 해골 기사</td><td>잠든 바위 거인: 천장을 무너뜨려요</td></tr>
+<section class="band" id="world"><div class="wrap">
+<h2>세계와 지역: 옆으로 이어지고, 위아래로 갈라져요</h2>
+<div class="lv"><span style="flex:10;background:#6cc24a">Lv 1~10 햇살 들판</span><span style="flex:10;background:#2e7d32">10~20 고블린 숲</span><span style="flex:10;background:#7d6a9a">20~30 메아리 동굴</span></div>
+<div class="tw"><table><thead><tr><th>지역</th><th>추천 레벨</th><th>지형과 사슬 낫 장치</th><th>몬스터</th><th>보스</th></tr></thead><tbody>
+<tr><td><b>햇살 마을</b></td><td>안전</td><td>집, 우물, 노점, 대장간, 게시판, 워프석</td><td>없음</td><td>없음</td></tr>
+<tr><td><b>햇살 들판</b></td><td>1 ~ 10</td><td>낮은 언덕, 고리 기둥(사슬 연습), 풍차 날개에 걸어 높이 올라가기</td><td>슬라임, 들쥐, 꿀벌</td><td>거대 젤리왕</td></tr>
+<tr><td><b>고블린 숲</b></td><td>10 ~ 20</td><td>키 큰 나무 사이를 가지에서 가지로 건너기, 나무 위 고블린 망루</td><td>고블린, 고블린 궁수, 늑대</td><td>고블린 족장</td></tr>
+<tr><td><b>메아리 동굴</b></td><td>20 ~ 30</td><td>천장 고리를 이어 타고 넘는 구덩이, 무너지는 발판</td><td>박쥐, 해골 병사, 바위 골렘</td><td>잠든 바위 거인</td></tr>
 </tbody></table></div>
-<h3>한 판의 흐름</h3>
-<div class="steps">
-<div><b>1. 방에 들어감</b>문이 쇠창살로 닫히고 적이 나와요</div>
-<div><b>2. 다 베면</b>문이 열리고 상자나 부품이 떨어져요</div>
-<div><b>3. 갈림길</b>다음 방 문 2~3개 중 고름(전투·보물·상인·휴식·정예)</div>
-<div><b>4. 층 끝</b>귀환문(나가면 다 가져감) 또는 계단(더 내려감)</div>
-<div><b>5. 마지막 층</b>보스를 잡으면 큰 보상과 다음 던전 해금</div>
-</div>
-<ul>
-<li>들어갈 때마다 방 배치와 적 조합이 바뀌어요</li>
-<li>죽으면 그 판에 주운 부품·재료를 잃어요. 레벨과 장착 부품은 그대로</li>
-<li>내려갈수록 보상이 좋아져서 '지금 나갈까, 더 내려갈까'를 고르게 돼요</li>
-<li>숨은 방: 금 간 벽을 베면 열리는 비밀 방</li>
-</ul>
+<ul><li>지역은 옆으로 이어지고, 나무 위·땅속처럼 위아래로 갈라진 길이 있어요</li><li>새 지역에 들어가면 이름·한 줄 설명·추천 레벨이 위에 떠요</li><li>워프석을 깨우면 메뉴에서 바로 이동해요</li><li>숨은 길: 사슬로만 닿는 높은 곳에 보물과 칭호 조건이 있어요</li></ul>
 </div></section>
 
-<section class="band" id="map"><div class="wrap">
-<h2>던전 지도: 손으로 그린 지도에서 던전을 골라요</h2>
-<div class="stage" style="aspect-ratio:960/560;background:#fffdf6"><canvas data-map aria-label="손으로 그린 REBUILD 던전 지도. 은신처, 슬라임 굴, 고블린 소굴, 메아리 동굴과 잠긴 다음 던전들" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
-<p class="cap">은신처의 [던전 입장]을 누르면 이 지도가 열려요. 진한 선은 첫 버전 던전, 회색 점선은 다음 업데이트 던전이에요. 해골은 보스예요.</p>
-<div class="grid" style="margin-top:16px">
-<div class="card"><h3>보내 주신 영상에서 가져온 것</h3><ul>
-<li><b>손그림 지도</b>로 지역을 먼저 짜고, 지역마다 분위기·몬스터·보스를 하나씩 정해요</li>
-<li><b>숨은 지역 입구</b>: 바위 언덕처럼 길이 안 보이는 곳 뒤에 새 지역이 있어요</li>
-<li><b>업데이트로 지역 추가</b>: 지역 하나 + 보스 하나 + 새 무기 하나를 한 묶음으로 내요</li>
-<li><b>희귀 몬스터</b>: 특정 아이템을 들고 있으면 대신 나타나는 강한 변종(예: 황금 슬라임)</li>
-<li><b>장신구 칸 해금</b>: 특정 지역 보스를 잡으면 장신구 칸이 늘어나요</li>
-</ul></div>
-<div class="card"><h3>영상 속 실패에서 배운 것(피할 것)</h3><ul>
-<li><b>노가다 반복</b> → 같은 사냥을 오래 시키지 않도록 지역마다 퀘스트 흐름과 보스로 끊어요</li>
-<li><b>골드 인플레이션</b> → 강화·제작에 골드가 계속 빠져나가게 하고, 보스 보상은 재료 위주로</li>
-<li><b>콘텐츠 부족·긴 업데이트 간격</b> → 지역을 작게 쪼개 자주 추가하고, 단계마다 바로 해 볼 수 있게 올려요</li>
-<li><b>단조로운 전투</b> → 부품을 바꾸면 싸우는 방식이 바뀌게(팔·다리·몸통 스킬)</li>
-<li><b>완벽주의로 멈춤</b> → 1단계부터 작게 완성해서 계속 붙여요</li>
-</ul></div>
-</div>
-</div></section>
-<section class="band" id="combat"><div class="wrap">
-<h2>전투: 파고들고, 받아치고, 연속으로 베요</h2>
-<p>몬스터마다 공격 전에 신호(몸이 빨갛게 번쩍이거나 바닥에 경고 표시)를 주고, 그걸 보고 피하거나 막아야 살아남게 해요. 쉽지 않게 만들어요.</p>
-<div class="tw"><table>
-<thead><tr><th>동작</th><th>PC</th><th>모바일</th><th>설명</th></tr></thead>
-<tbody>
-<tr><td>이동</td><td><span class="k">W</span><span class="k">A</span><span class="k">S</span><span class="k">D</span></td><td>왼쪽 조이스틱</td><td>8방향</td></tr>
-<tr><td>기본 공격</td><td>좌클릭</td><td>공격 버튼</td><td>마우스 쪽으로. 모바일은 가까운 적 자동 조준</td></tr>
-<tr><td>팔 스킬</td><td><span class="k">Q</span></td><td>Q 버튼</td><td>장착한 팔 부품이 정해요</td></tr>
-<tr><td>다리 스킬</td><td><span class="k">Space</span></td><td>대시 버튼</td><td>기본은 대시. 다리 부품에 따라 도약·두 번 대시 등. 쓰는 순간 잠깐 무적</td></tr>
-<tr><td>몸통 스킬</td><td><span class="k">R</span></td><td>R 버튼</td><td>방어막, 회오리, 회복 등</td></tr>
-<tr><td>막기</td><td><span class="k">F</span></td><td>막기 버튼</td><td>누르고 있으면 피해 감소. 맞기 직전에 누르면 <b>튕겨내기</b>: 적이 비틀거리고 다음 공격 2배</td></tr>
-<tr><td>소모품</td><td><span class="k">1</span>~<span class="k">5</span></td><td>소모품 칸</td><td>물약은 마시는 데 1초 걸려서 싸우는 중엔 쓰기 어려워요</td></tr>
-<tr><td>상호작용</td><td><span class="k">E</span></td><td>가까이 가면 버튼이 나타남</td><td>NPC, 상자, 워프</td></tr>
-</tbody></table></div>
-<h3>액션 게임답게 만드는 것</h3>
+<section class="band alt" id="combat"><div class="wrap">
+<h2>전투: 날고, 끌고, 베기</h2>
 <ul>
-<li><b>연속 베기</b>: 기본 공격 3단(베기 → 베기 → 찌르기). 대시로 마지막 타를 끊고 다음 적에게 바로 이어 갈 수 있어요</li>
-<li><b>대시 베기</b>: 대시 중 공격하면 지나가며 베는 돌진 베기. 지나간 자리에 붉은 먹선이 남아요</li>
-<li><b>받아치기</b>(F): 맞기 직전에 누르면 칼로 받아쳐 적이 비틀거리고, 그 사이 공격은 모두 치명타</li>
-<li><b>연속 타격(HIT)</b>: 맞지 않고 이어 갈수록 숫자가 올라가고 10·25·50 HIT마다 공격력이 조금씩 올라요. 맞으면 0으로</li>
-<li><b>마무리 일격</b>: 적 체력이 낮을 때 Q를 누르면 화면이 멈칫하고 크게 벱니다</li>
+<li><b>기본 베기</b> 3연속(좌클릭), 공중에서도 가능</li>
+<li><b>사슬 공격</b>(우클릭): 적에게 걸어 끌기/끌려가기</li>
+<li><b>대시</b>(Shift): 짧은 무적, 공중 대시 1번(장비로 늘어남)</li>
+<li><b>받아치기</b>(F): 맞기 직전에 누르면 적이 비틀거리고 그동안 공격이 모두 치명타</li>
+<li><b>HIT 연속 타격</b>: 맞지 않고 이어 갈수록 올라가고 10·25·50마다 공격력이 조금 올라요</li>
+<li><b>마무리 일격</b>: 체력이 낮은 적에게 사슬을 걸면 끌어와서 크게 벱니다</li>
 </ul>
 <h3>어렵게 만드는 장치</h3>
-<ul>
-<li>슬라임은 떼로 몰려 몸통 박치기, 고블린은 둘러싸고 궁수는 뒤에서 쏴요</li>
-<li>정예는 같은 공격을 계속 받으면 막기 자세를 취해요</li>
-<li>체력은 저절로 차지 않아요. 물약 최대 5개, 층 사이 휴식 방에서만 다시 채워요</li>
-<li>보스는 체력이 줄면 공격 방식이 바뀌어요(3단계)</li>
-<li>추천 레벨보다 낮으면 받는 피해가 크게 늘어요</li>
-</ul>
-<h3>타격감</h3>
-<p>맞추는 순간 2프레임 멈춤, 적이 하얗게 번쩍임, 작은 화면 흔들림, 튀어 오르는 도트 숫자(치명타는 노랑, 튕겨내기는 하늘색), 슬라임은 맞으면 납작하게 찌그러져요.</p>
+<ul><li>적마다 공격 전에 빛나거나 경고 표시가 떠요. 보고 피하거나 받아쳐야 해요</li><li>궁수·늑대처럼 공중에 떠 있는 동안을 노리는 적</li><li>체력은 저절로 차지 않고 물약 최대 5개</li><li>추천 레벨보다 낮으면 받는 피해가 크게 늘어요</li></ul>
 </div></section>
 
-<section class="band alt" id="parts"><div class="wrap">
-<h2>몸 부품: 부품이 곧 무기이자 스킬</h2>
+<section class="band" id="gear"><div class="wrap">
+<h2>장비 6칸: 끼우는 장비가 기술을 정해요</h2>
 <div class="grid">
-<div class="card"><h3>머리</h3><p>패시브 효과. 예: 적 약점 표시, 숨은 상자 위치 표시, 치명타 확률.</p></div>
-<div class="card"><h3>팔</h3><p>기본 공격과 <span class="k">Q</span>. 예: 검 팔(빠른 3연속, Q 회전베기), 망치 팔(느리고 강함, Q 내려찍기), 갈고리 팔(멀리 찌름, Q 끌어당기기), 석궁 팔(원거리, Q 3발 쏘기).</p></div>
-<div class="card"><h3>몸통</h3><p>체력·방어와 <span class="k">R</span>. 예: 방어막, 주변 회오리, 맞을수록 차는 반격, 천천히 회복.</p></div>
-<div class="card"><h3>다리</h3><p>이동 속도와 <span class="k">Space</span>. 예: 기본 대시, 두 번 대시, 높이 뛰어 내려찍기.</p></div>
+<div class="card"><h3>머리</h3><p>삿갓·투구·고글. 약점 표시, 걸 수 있는 곳 더 멀리 보기 같은 패시브.</p></div>
+<div class="card"><h3>몸통</h3><p>갑옷. 체력·방어와 받아치기 판정 시간.</p></div>
+<div class="card"><h3>왼팔 · 오른팔</h3><p>기계 팔 장비. 왼팔은 사슬 낫 기술(사슬 길이, 감아 던지기, 두 번 걸기), 오른팔은 칼 기술(베기 속도, 회전베기).</p></div>
+<div class="card"><h3>왼다리 · 오른다리</h3><p>기계 다리 장비. 이동 속도, 공중 대시 횟수, 벽 차고 오르기.</p></div>
 </div>
-<h3>등급과 옵션</h3>
-<div class="tw"><table>
-<thead><tr><th>등급</th><th>추가 옵션</th><th>얻는 곳</th></tr></thead>
-<tbody>
-<tr><td>낡은</td><td>0</td><td>어디서나</td></tr>
-<tr><td class="g2">보통</td><td>1</td><td>일반 몬스터, 상점</td></tr>
-<tr><td class="g3">튼튼한</td><td>2</td><td>정예, 상자, 대장간 제작</td></tr>
-<tr><td class="g4">희귀</td><td>3</td><td>보스, 숨은 상자</td></tr>
-<tr><td class="g5">전설</td><td>3 + 고유 효과</td><td>보스 낮은 확률</td></tr>
+<p>등급: 낡은 → 보통 → 튼튼한 → 희귀 → 전설. 추가 옵션 0~3개. 대장장이에게 +1 ~ +10 강화(높은 단계는 실패할 수 있어요). 장비를 바꾸면 3D 모델에도 바로 보여요.</p>
+</div></section>
+
+<section class="band alt" id="grow"><div class="wrap">
+<h2>성장: 레벨, 퀘스트, 워프, 칭호</h2>
+<div class="grid">
+<div class="card"><h3>레벨·스탯</h3><p>레벨마다 스탯 3점(힘·기술·체력·민첩). 첫 버전 최대 30.</p></div>
+<div class="card"><h3>퀘스트</h3><p>이장의 이야기 퀘스트, 경비병 게시판 의뢰, 필드 숨은 퀘스트. 진행 중인 것은 화면 오른쪽 위에 떠요.</p></div>
+<div class="card"><h3>칭호·장신구</h3><p>업적으로 칭호(작은 보너스), 보스·숨은 상자에서 장신구 2칸.</p></div>
+</div>
+<p><b>죽으면</b> 마지막 워프석에서 다시 일어나고 골드 20%를 잃어요. 경험치와 장비는 그대로예요.</p>
+</div></section>
+
+<section class="band" id="ctrl"><div class="wrap">
+<h2>조작</h2>
+<div class="tw"><table><thead><tr><th>동작</th><th>PC</th><th>모바일</th></tr></thead><tbody>
+<tr><td>이동</td><td><span class="k">A</span><span class="k">D</span></td><td>왼쪽 조이스틱</td></tr>
+<tr><td>점프</td><td><span class="k">Space</span></td><td>점프 버튼</td></tr>
+<tr><td>베기</td><td>좌클릭</td><td>공격 버튼</td></tr>
+<tr><td>사슬 낫</td><td>우클릭(누르고 있기, 마우스로 조준)</td><td>사슬 버튼(누르면 가장 가까운 고리·적 자동 조준, 끌어서 방향 바꾸기)</td></tr>
+<tr><td>대시</td><td><span class="k">Shift</span></td><td>대시 버튼</td></tr>
+<tr><td>받아치기</td><td><span class="k">F</span></td><td>받아치기 버튼</td></tr>
+<tr><td>물약</td><td><span class="k">1</span>~<span class="k">3</span></td><td>소모품 칸</td></tr>
+<tr><td>대화·조사</td><td><span class="k">E</span></td><td>가까이 가면 버튼이 나타남</td></tr>
 </tbody></table></div>
-<p>옵션 예시: 공격력 +8%, 치명타 +5%, 대시 재사용 −0.4초, 튕겨내기 판정 +0.05초, 처치 시 체력 2% 회복. 대장간에서 +1~+10 강화, 높은 단계는 실패할 수 있어요(부품은 부서지지 않아요). 부품을 바꾸면 겉모습도 바뀌어요. 쇠 팔을 금빛 팔로 바꾸면 캐릭터 팔 색과 모양이 실제로 바뀌어요.</p>
+<p>모바일은 가로 화면 전용이고, 전체 화면 버튼과 손가락 크기 버튼을 넣어요.</p>
 </div></section>
 
-<section class="band" id="smith"><div class="wrap">
-<h2>시안 4. 작업대: 불꽃 튀며 부품을 갈아 끼워요</h2>
-<div class="mech"><div class="stage">
-<canvas data-scene="room" aria-label="대장간에서 주인공의 쇠 팔이 불꽃과 함께 떨어지고 대장장이가 금빛 새 팔을 망치질로 붙이는 장면"></canvas>
-<div class="ui pnl side"><h4>팔 교체</h4>
-<div class="row"><span>지금</span><span>낡은 쇠 팔 +0</span></div>
-<div class="row"><span>새 부품</span><span class="g3">튼튼한 금빛 검 팔 +2</span></div>
-<div class="row"><span>공격력</span><span class="up">12 → 19</span></div>
-<div class="row"><span>공격 속도</span><span class="up">보통 → 빠름</span></div>
-<div class="row"><span>Q 스킬</span><span class="up">회전베기</span></div>
-<div class="row"><span>옵션</span><span class="up">치명타 +5%</span></div>
-<div class="row"><span>방어</span><span class="dn">6 → 4</span></div>
-<div class="row"><span>비용</span><span style="color:#f2c94c">120 G</span></div>
-</div>
-</div><i class="clamp" style="left:.45cqw"></i><i class="clamp" style="right:.45cqw"></i><div class="mk"><span>Tab</span>메뉴<span>I</span>부품<span>M</span>지도<span>Esc</span>옵션</div></div>
-<div class="steps">
-<div><b>1. 풀기</b>연결부에서 작은 불꽃이 튀며 덜컹거려요</div>
-<div><b>2. 분리</b>불꽃이 확 터지며 옛 팔이 떨어져요</div>
-<div><b>3. 끼우기</b>대장장이가 새 팔을 어깨에 맞춰요</div>
-<div><b>4. 망치질</b>땅땅 세 번, 불꽃과 김, 능력치 숫자가 올라가요</div>
-</div>
-<p>교체는 던전 밖(은신처)에서만 할 수 있어서 좋은 부품을 주우면 살아서 나올 이유가 생겨요. 휴대용 공구함(희귀 소모품)을 쓰면 필드에서도 한 번 바꿀 수 있어요.</p>
-</div></section>
-
-<section class="band alt" id="shop"><div class="wrap">
-<h2>시안 5. 상점</h2>
-<div class="mech"><div class="stage">
-<canvas data-scene="shop" aria-label="잡화점 카운터 뒤의 빨간 모자 상점 주인과 손님으로 온 주인공, 상품 목록"></canvas>
-<div class="ui pnl side" style="top:8%"><h4>잡화점</h4>
-<div class="row"><span><canvas data-it="rp"></canvas>빨간 물약</span><span>30 G</span></div>
-<div class="row"><span><canvas data-it="bp"></canvas>파란 물약</span><span>45 G</span></div>
-<div class="row"><span><canvas data-it="kit"></canvas>수리 키트</span><span>40 G</span></div>
-<div class="row"><span><canvas data-it="arm"></canvas>보통 망치 팔</span><span class="g2">180 G</span></div>
-<div class="row"><span><canvas data-it="leg"></canvas>튼튼한 도약 다리</span><span class="g3">520 G</span></div>
-<div class="row"><span>보유</span><span style="color:#f2c94c">1,513 G</span></div>
-</div>
-</div><i class="clamp" style="left:.45cqw"></i><i class="clamp" style="right:.45cqw"></i><div class="mk"><span>Tab</span>메뉴<span>I</span>부품<span>M</span>지도<span>Esc</span>옵션</div></div>
-<p class="cap">상점 안은 게임 화면 그대로 보여주고, 상품 창을 옆에 띄워요. 큰 초상화 대신 캐릭터를 크게 보여줘요.</p>
-</div></section>
-
-<section class="band" id="grow"><div class="wrap">
-<h2>성장: 레벨, 스탯, 칭호, 장신구</h2>
-<div class="grid">
-<div class="card"><h3>레벨과 스탯</h3><p>레벨이 오르면 스탯 점수 3점을 받아 나눠요.</p><ul><li>힘: 공격력</li><li>기술: 치명타, 스킬 피해</li><li>체력: 최대 체력, 방어</li><li>민첩: 이동, 대시 재사용</li></ul><p>첫 버전 최대 레벨 30. 스탯 초기화는 이장에게 골드를 내고 해요.</p></div>
-<div class="card"><h3>칭호</h3><p>업적을 이루면 얻고, 하나를 달면 작은 보너스. 이름 위에 보여요.</p><ul><li>슬라임 사냥꾼: 슬라임 200마리, 들판에서 공격력 +3%</li><li>튕겨내기 장인: 튕겨내기 50번, 판정 +0.03초</li><li>보물 사냥꾼: 숨은 상자 모두 찾기, 이동 속도 +3%</li></ul></div>
-<div class="card"><h3>장신구</h3><p>칸 2개. 보스와 숨은 상자에서 나와요.</p><ul><li>슬라임 반지: 처치 시 5% 확률로 물약 획득</li><li>고블린 이빨 목걸이: 체력 30% 아래에서 공격 속도 +15%</li><li>네잎클로버: 상자에서 좋은 등급이 나올 확률 증가</li></ul></div>
-</div>
-<h3>죽었을 때</h3>
-<p>은신처에서 다시 일어나요. 그 판에 던전에서 주운 부품·재료·골드는 잃고, 레벨·경험치와 장착한 부품은 그대로예요. 층 끝의 귀환문으로 나오면 주운 것을 모두 가져가요.</p>
-</div></section>
-
-<section class="band alt" id="quest"><div class="wrap">
-<h2>퀘스트: 다음에 할 일이 항상 보여요</h2>
-<div class="grid">
-<div class="card"><h3>이야기 퀘스트</h3><p>이장이 줘요. 지역마다 5~6개, 마지막은 보스. 끝내면 다음 지역 길이 열리고 짧은 연출이 나와요.</p></div>
-<div class="card"><h3>게시판 의뢰</h3><p>경비병 옆 게시판. "슬라임 8마리", "고블린 이빨 5개" 같은 의뢰가 3개씩 걸리고 끝내면 새 의뢰로 바뀌어요.</p></div>
-<div class="card"><h3>숨은 퀘스트</h3><p>필드의 이상한 것(쓰러진 허수아비, 빛나는 돌)을 조사하면 시작. 보상은 장신구나 칭호.</p></div>
-</div>
-<p>퀘스트 창은 그림 카드예요. 목표 몬스터나 물건 그림, 숫자(5/8), 보상 그림이 나오고 짧은 안내만 붙어요.</p>
-</div></section>
-
-<section class="band" id="ui"><div class="wrap">
-<h2>화면 구조: 메뉴는 항상, 그림은 넓게</h2>
-<div class="tw"><table>
-<thead><tr><th>자리</th><th>내용</th></tr></thead>
-<tbody>
-<tr><td>왼쪽 세로</td><td>메뉴 7개: 가방, 퀘스트, 부품, 스탯, 칭호, 워프, 설정. 누르면 가운데에 창이 열리고 게임이 멈춰요</td></tr>
-<tr><td>왼쪽 위</td><td>진행 중인 퀘스트 최대 3개</td></tr>
-<tr><td>가운데 위</td><td>지역에 들어갈 때만 이름·설명·추천 레벨이 3초 떴다 사라져요</td></tr>
-<tr><td>오른쪽 위</td><td>작은 지도. 나는 흰 점, 적은 빨간 점, 이장은 노란 점</td></tr>
-<tr><td>아래 가운데</td><td>레벨, 경험치, 골드, 스킬 4칸(재사용 시간은 칸이 어둡게 차오름), 소모품 칸</td></tr>
-<tr><td>캐릭터 위</td><td>체력 줄. NPC는 이름과 할 일 아이콘</td></tr>
-</tbody></table></div>
-<p>창 디자인은 양배추 용사단처럼 반투명한 어두운 판에 흰 테두리, 글자는 도트 글꼴이에요.</p>
-</div></section>
-
-<section class="band alt" id="mobile"><div class="wrap">
-<h2>모바일: 엄지 두 개로 다 할 수 있게</h2>
-<div class="phone"><div class="stage">
-<canvas data-scene="battle" aria-label="모바일 화면의 던전 전투 장면"></canvas>
-<div class="ui joy"><i></i></div>
-<div class="ui btns">
-<div style="right:0;bottom:0;width:46%;height:46%;font-size:2cqw">공격</div>
-<div style="right:52%;bottom:2%;width:28%;height:28%">대시</div>
-<div style="right:44%;bottom:34%;width:28%;height:28%">Q</div>
-<div style="right:14%;bottom:52%;width:28%;height:28%">R</div>
-<div style="right:-6%;bottom:56%;width:24%;height:24%">막기</div>
-</div>
-<div class="ui pnl fs">전체 화면</div>
-<div class="ui menu" style="top:5%"><div><canvas data-ic="bag"></canvas></div><div><canvas data-ic="quest"></canvas></div><div><canvas data-ic="part"></canvas></div><div><canvas data-ic="set"></canvas></div></div>
-</div></div>
-<ul>
-<li>가로 화면 전용. 세로로 들면 돌려 달라는 안내</li>
-<li>전체 화면 버튼은 위쪽에</li>
-<li>버튼은 손가락 크기(약 1cm 이상), 공격 버튼이 가장 커요</li>
-<li>메뉴는 4개만 보이고 나머지는 가방 창 탭으로</li>
-<li>조이스틱은 화면 왼쪽 어디를 눌러도 그 자리에 생겨요</li>
-</ul>
-</div></section>
-
-<section class="band" id="tech"><div class="wrap">
+<section class="band alt" id="tech"><div class="wrap">
 <h2>기술: 휴대폰에서도 끊기지 않게</h2>
 <div class="grid">
-<div class="card"><h3>그리기</h3><ul><li>내부 해상도 960×540, 화면에 맞춰 키움</li><li>지형은 구역마다 한 번만 그려 두고 다시 씀</li><li>화면 밖은 그리지 않음, 앞뒤 순서는 발 위치로 정렬</li></ul></div>
-<div class="card"><h3>성능</h3><ul><li>불꽃·숫자·화살은 미리 만들어 돌려씀</li><li>충돌은 칸을 나눠 가까운 것만 비교</li><li>목표: 보급형 폰에서도 초당 60장</li></ul></div>
-<div class="card"><h3>저장과 보호</h3><ul><li>브라우저 자동 저장, 다른 기기로 옮기는 저장 코드</li><li>배포 파일은 난독화하고 우클릭·F12·소스 보기 단축키 차단</li><li>난독화 전 원본은 저장소 src 폴더에 보관</li></ul></div>
-<div class="card"><h3>소리</h3><ul><li>효과음과 배경음은 Web Audio로 직접 합성</li><li>은신처는 잔잔한 곡(폰 음악 앱에서 고름), 던전마다 다른 곡, 작업대는 망치 소리</li></ul></div>
+<div class="card"><h3>그리기</h3><ul><li>Three.js 로우폴리, 평면 음영(면마다 한 색)</li><li>같은 모양은 하나의 모델을 여러 번 재사용</li><li>화면 밖·먼 배경은 단순하게, 그림자는 가까운 것만</li><li>보급형 폰에서는 해상도·그림자 자동으로 낮춤</li></ul></div>
+<div class="card"><h3>물리</h3><ul><li>사슬은 길이 고정 진자 + 놓을 때 속도 유지</li><li>충돌은 칸 나누기로 가까운 것만 비교</li><li>목표: 초당 60장</li></ul></div>
+<div class="card"><h3>저장·보호</h3><ul><li>브라우저 자동 저장, 저장 코드로 다른 기기로 옮기기</li><li>배포 파일 난독화, 우클릭·F12·소스 보기 단축키 차단</li><li>난독화 전 원본은 저장소 src 폴더에 보관</li></ul></div>
 </div>
 </div></section>
 
-<section class="band alt" id="order"><div class="wrap">
+<section class="band" id="order"><div class="wrap">
 <h2>만드는 순서</h2>
 <div class="steps">
-<div><b>1단계</b>슬라임 굴 1층(방 5개), 검객 주인공, 슬라임, 전투 감각(연속 베기·대시·받아치기·HIT), 던전 화면 구조</div>
-<div><b>2단계</b>은신처 메뉴 화면, 기계 테두리, 인벤토리(몸 6칸 + 탭 목록), 대장간 교체 연출, 상점, 부품 12종, 저장</div>
-<div><b>3단계</b>슬라임 굴 완성(3층, 갈림길 방, 귀환문, 거대 젤리왕)</div>
-<div><b>4단계</b>고블린 소굴, 칭호·장신구, 모바일 조작 다듬기</div>
+<div><b>1단계</b>햇살 들판 한 구역, 검객 움직임(달리기·점프·대시), 사슬 낫(걸기·흔들기·끌려가기), 베기, 슬라임</div>
+<div><b>2단계</b>햇살 마을, NPC 5명, 장비 창(몸 6칸), 대장장이 교체 연출, 상점, 저장</div>
+<div><b>3단계</b>햇살 들판 완성, 퀘스트, 워프, 거대 젤리왕</div>
+<div><b>4단계</b>고블린 숲(나무 위 길), 칭호·장신구, 모바일 조작</div>
 <div><b>5단계</b>메아리 동굴, 최종 보스, 난이도 조정, 배포</div>
 </div>
-<p>단계가 끝날 때마다 GitHub Pages 주소로 바로 해 보실 수 있게 올려 드려요.</p>
 </div></section>
 
-<section class="band" id="open"><div class="wrap">
+<section class="band alt" id="open"><div class="wrap">
 <h2>정할 것</h2>
-<div class="ask"><b>1. 기계 테두리</b>: 쇠 틀 두께, 볼트, 파이프가 원하신 느낌인가요?</div>
-<div class="ask"><b>2. 세 번째 지역</b>: 들판 → 숲 다음을 동굴로 했어요. 늪, 설원, 사막, 성 같은 다른 곳이 좋으면 바꿀게요.</div>
-<div class="ask"><b>3. 주인공 꾸미기</b>: 시작할 때 얼굴(눈·입)과 머리 색, 옷 색을 고르게 할까요?</div>
-<div class="ask"><b>4. 1단계 범위</b>: 위 '만드는 순서' 1단계부터 시작하면 될까요?</div>
+<div class="ask"><b>1. 3D 느낌</b>: 위 두 시안의 로우폴리 모양·색·카메라 거리가 원하신 느낌인가요?</div>
+<div class="ask"><b>2. 사이보그</b>: 주인공 몸은 사람 그대로이고, 기계 팔·다리는 몸 위에 차는 장비로 했어요. 이 해석이 맞나요?</div>
+<div class="ask"><b>3. 사슬 낫 조준</b>: PC는 마우스 조준, 모바일은 가까운 고리 자동 조준이에요. 괜찮은가요?</div>
+<div class="ask"><b>4. 1단계 범위</b>: 들판 한 구역 + 사슬 액션부터 만들면 될까요?</div>
 </div></section>
 
-<section class="band alt" id="src"><div class="wrap">
+<section class="band" id="src"><div class="wrap">
 <h2>참고와 출처</h2>
 <ul>
-<li>게임 구조 참고: 김's RPG(로블록스, 제작 김'studio)와 보내 주신 개발 이야기 영상(손그림 지도, 업데이트 방식, 실패 사례). 지역별 추천 레벨, 퀘스트 따라 성장, 워프, 칭호·장신구라는 방식만 참고했어요. <a href="https://www.roblox.com/ko/games/86044338011065/s-RPG">게임 페이지</a></li>
-<li>그림체 기준: 양배추 용사단(사용자님의 이전 게임, github.com/0611gareddug/-). 캐릭터를 찍는 방식과 슬라임 모양을 이어받았어요.</li>
-<li>주인공 분위기 참고: 보내 주신 삿갓 검객 일러스트(서명 @KSUWABE). 삿갓·붉은 머리·남보라 옷·붉은 먹물이라는 느낌만 참고했고 그림은 가져오지 않았어요. 설명창에 쓰실 때 작가 이름을 함께 적어 주세요.</li>
-<li>글꼴: Galmuri(이민서, SIL Open Font License 1.1). <a href="https://github.com/quiple/galmuri">github.com/quiple/galmuri</a></li>
-<li>이 문서의 모든 도트 그림은 코드로 직접 찍은 오리지널이에요.</li>
+<li>게임 구조 참고: 김's RPG(로블록스, 김'studio)와 개발 이야기 영상. 마을·지역별 추천 레벨·퀘스트·워프·칭호라는 방식만 참고했어요. <a href="https://www.roblox.com/ko/games/86044338011065/s-RPG">게임 페이지</a></li>
+<li>액션 참고: 산나비(SANABI, Wonder Potion)의 줄 액션 방식. 캐릭터·그림·소리는 쓰지 않아요.</li>
+<li>주인공 분위기 참고: 삿갓 검객 일러스트(서명 @KSUWABE). 그림은 가져오지 않았어요.</li>
+<li>인벤토리 배치: 사용자님 스케치.</li>
+<li>3D: Three.js r128(MIT 라이선스). 글꼴: Galmuri(SIL OFL 1.1).</li>
+<li>모든 3D 모델과 도트 아이콘은 코드로 직접 만든 오리지널이에요.</li>
 </ul>
 </div></section>
 
-<script src="art.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="icons.js"></script>
+<script src="world3d.js"></script>
 </body>
 </html>

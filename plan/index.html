@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>REBUILD 기획서</title>
-<meta name="claude:search" content="2D 탑다운 도트 던전 액션 게임 REBUILD의 기획서예요. 삿갓 쓴 검객이 폰 모양 메뉴가 있는 기기 프레임 화면에서 던전을 골라 들어가 방을 뚫으며 슬라임과 고블린을 베고, 몸 부품을 주워 몸 모양 인벤토리에 갈아 끼워요. 움직이는 도트 전투 시안, 인벤토리, 기기 프레임 화면, 손그림 던전 지도를 담았어요.">
+<meta name="claude:search" content="2D 탑다운 도트 던전 액션 게임 REBUILD의 기획서예요. 삿갓 쓴 검객이 은신처에서 던전을 골라 들어가 방을 뚫으며 슬라임과 고블린을 베고, 몸 부품을 주워 몸 모양 인벤토리에 갈아 끼워요. 쇠 틀과 볼트로 된 기계식 테두리 안에 움직이는 도트 전투, 인벤토리, 은신처, 작업대, 상점 시안을 담았어요.">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
 <style>
 :root{color-scheme:light;--bg:#f4f8ee;--bg2:#e6f1dc;--ink:#2b2233;--mut:#5e5a68;--grass:#3f9a40;--sky:#2f86c8;--gold:#c8862a;--red:#d9473a;--line:#cfdcc0;--card:#ffffff}
@@ -107,18 +107,13 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 .bar2{position:absolute;right:0;top:4.6cqw;bottom:0;width:1.6cqw;border:.22cqw solid rgba(255,255,255,.35);border-radius:1cqw}.bar2 i{position:absolute;left:15%;right:15%;top:4%;height:38%;background:rgba(255,255,255,.55);border-radius:1cqw}
 .g4{color:#c79bff!important}.g3{color:#8ac8ff!important}.g2{color:#9be07a!important}
 .hubm{right:3%;top:8%;width:26%;padding:1.2cqw 1.4cqw;display:flex;flex-direction:column;gap:.7cqw;font-size:1.45cqw}.hubm h4{margin:0 0 .4cqw;font-size:1.9cqw;color:#f2c94c;font-weight:400}.hubm b{font-weight:400;padding:.7cqw 1cqw;border:.2cqw solid rgba(255,255,255,.35);border-radius:.5cqw}.hubm b.go{background:rgba(216,42,64,.35);border-color:#ff8fa8}
-.dframe{background:#22202c;border-color:#5a5a6e}
-.fr{inset:0;display:grid;grid-template-columns:31% 1fr;grid-template-rows:auto 1fr auto auto;gap:1.2cqw;padding:1.6cqw;background:#2a2834;box-shadow:inset 0 0 0 .5cqw #3c3a4a,inset 0 0 0 .7cqw #1a1822;font-size:1.3cqw}
-.fr .logo{grid-column:1;grid-row:1;font-family:Galmuri11,sans-serif;font-size:3.4cqw;color:#ff7aa0;text-shadow:.25cqw .25cqw 0 #5ff0e6;background:#1a1824;border:.25cqw solid #4a4858;padding:.6cqw 1.2cqw;letter-spacing:.1em;font-style:italic}
-.phone2{grid-column:1;grid-row:2/4;background:#3a3850;border:.35cqw solid #1a1824;border-radius:2cqw;padding:1cqw;display:flex;flex-direction:column;gap:1cqw;box-shadow:inset 0 0 0 .3cqw #56546c}
-.phone2 .sb{display:flex;justify-content:space-between;font-size:1.05cqw;color:#cfcbe0}.phone2 .cam{width:1cqw;height:1cqw;border-radius:50%;background:#1a1824}
-.music{background:#4a4862;border:.2cqw solid #1a1824;border-radius:.6cqw;padding:.6cqw .8cqw}.music small{font-size:1cqw;color:#cfcbe0}.music .tr{display:block;text-align:right;color:#a8a2c0}
-.mc{display:flex;justify-content:space-around;margin:.4cqw 0}.mc i{font-style:normal;background:#5a5874;border:.18cqw solid #1a1824;border-radius:.3cqw;padding:.1cqw .8cqw;font-size:1cqw}
-.apps{display:grid;grid-template-columns:1fr 1fr;gap:.7cqw;flex:1}.apps b{font-weight:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3cqw;background:#4a4862;border:.2cqw solid #1a1824;border-radius:.6cqw;font-size:1.05cqw;color:#e8e4f6}.apps b.hot{background:#6a3a5a;border-color:#ff8fa8}.apps canvas{width:4cqw;image-rendering:pixelated}
-.nav{display:flex;justify-content:space-around;border-top:.2cqw solid #1a1824;padding-top:.4cqw;color:#cfcbe0}
-.scr{grid-column:2;grid-row:1/3;position:relative;border:.35cqw solid #1a1824;box-shadow:0 0 0 .3cqw #56546c;background:#000}.scr canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
-.talk{grid-column:2;grid-row:3;position:relative;min-height:6cqw;background:#2e2c3c;border:.3cqw solid #8a88a0;box-shadow:inset 0 0 0 .2cqw #1a1824;padding:.8cqw 1.2cqw}.talk b{font-weight:400;color:#ffb0c8;display:block;margin-bottom:.4cqw}.talk span{color:#e8e4f6;font-size:1.6cqw}.talk i{position:absolute;right:1.2cqw;bottom:.6cqw;font-style:normal;color:#e8e4f6;font-size:1cqw}
-.keys{grid-column:2;grid-row:4;justify-self:end;font-size:1cqw;color:#cfcbe0;display:flex;gap:.4cqw;align-items:center}.keys span{border:.15cqw solid #8a88a0;padding:0 .5cqw;background:#3a3850}
+.mech{position:relative;container-type:inline-size;padding:1.6cqw 1.6cqw 2.8cqw;background:linear-gradient(#34333e,#26252e);border-radius:10px;box-shadow:inset 0 0 0 2px #55546a,inset 0 0 0 4px #17161d,0 6px 0 #111}
+.mech::before{content:"";position:absolute;left:10%;right:10%;top:.35cqw;height:.75cqw;border-radius:.4cqw;background:repeating-linear-gradient(90deg,transparent 0 9cqw,#1d1c24 9cqw 9.6cqw,#8c8ba0 9.6cqw 10.2cqw,#1d1c24 10.2cqw 10.8cqw),linear-gradient(#a6a5b8,#5c5b6e 55%,#3a3946)}
+.mech::after{content:"";position:absolute;inset:.45cqw;pointer-events:none;background:radial-gradient(circle at 0 0,#b8b7c8 .3cqw,#3a3946 .4cqw .55cqw,transparent .6cqw) top left/1.2cqw 1.2cqw no-repeat,radial-gradient(circle at 100% 0,#b8b7c8 .3cqw,#3a3946 .4cqw .55cqw,transparent .6cqw) top right/1.2cqw 1.2cqw no-repeat,radial-gradient(circle at 0 100%,#b8b7c8 .3cqw,#3a3946 .4cqw .55cqw,transparent .6cqw) bottom left/1.2cqw 1.2cqw no-repeat,radial-gradient(circle at 100% 100%,#b8b7c8 .3cqw,#3a3946 .4cqw .55cqw,transparent .6cqw) bottom right/1.2cqw 1.2cqw no-repeat}
+.mech .stage{border:.25cqw solid #121118;border-radius:0;box-shadow:0 0 0 .3cqw #4a4958}
+.mech>.clamp{position:absolute;top:30%;bottom:30%;width:.7cqw;border-radius:.3cqw;background:repeating-linear-gradient(#1d1c24 0 .5cqw,#8c8ba0 .5cqw 1cqw,#4a4958 1cqw 4cqw)}
+.mk{position:absolute;right:2.2cqw;bottom:.55cqw;display:flex;gap:.45cqw;align-items:center;font:1.05cqw Galmuri11,sans-serif;color:#c8c7d6}
+.mk span{border:.15cqw solid #8a899c;background:#3a3946;padding:0 .45cqw;margin-left:.5cqw}
 @media(max-width:600px){table{font-size:13px}}
 </style>
 </head>
@@ -132,7 +127,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <p class="lead">삿갓 쓴 검객이 기기 프레임 화면(폰 메뉴)에서 준비를 마치고 던전에 들어가, 방을 하나씩 뚫으며 몬스터를 베고 몸 부품을 주워 갈아 끼우는 2D 탑다운 도트 던전 액션 게임이에요. 살아서 나와야 주운 것을 가질 수 있어요.</p>
 <div class="grid">
 <div class="card"><h3>확정한 것</h3><ul>
-<li><b>던전 전용</b>: 마을은 없어요. 던전 밖은 DIAL-ogue식 기기 프레임 화면(폰 앱: 던전·부품·작업대·상점·저장·옵션)이에요</li>
+<li><b>던전 전용</b>: 마을은 없어요. 던전 밖은 은신처 메뉴 화면(던전 입장·부품·작업대·상점·저장·옵션)이에요</li>
 <li><b>죽으면</b>: 그 판에 주운 것을 잃고 은신처로. 레벨과 장착한 부품은 그대로. 층마다 나오는 귀환문으로 나가면 전부 가져가요</li>
 <li><b>인벤토리</b>: 왼쪽은 몸 모양 6칸(머리, 몸통, 왼팔, 오른팔, 왼다리, 오른다리), 오른쪽은 [부품][소모품] 탭과 목록, 스크롤</li>
 <li><b>그림체</b>: 양배추 용사단 그대로 더 세밀하게(16칸 캐릭터), 주인공은 삿갓·붉은 머리·쇠 오른팔의 검객</li>
@@ -144,7 +139,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <li><b>오픈월드 → 던전형</b>: 들판을 돌아다니는 대신 던전 입구를 골라 들어가요</li>
 <li><b>전투 시안을 던전 안으로</b>: 돌바닥, 벽돌 벽, 쇠창살 문, 일렁이는 횃불, 기둥, 상자</li>
 <li><b>인벤토리 시안 추가</b>: 보내 주신 스케치 배치 그대로</li>
-<li><b>마을 삭제 → 기기 프레임</b>: 로고, 폰 메뉴, 큰 화면(은신처), 말상자, 단축키 줄</li>
+<li><b>마을 삭제 → 은신처</b>, 그리고 모든 화면을 DIAL-ogue식 <b>기계 테두리</b>(쇠 틀, 볼트, 위쪽 파이프, 아래 단축키 줄)로 감쌌어요. 게임 UI는 그대로예요</li>
 <li>팔·다리를 왼쪽·오른쪽 따로 끼워서, 양팔에 서로 다른 무기 팔을 달 수 있어요</li>
 </ul>
 <p class="note">아래 시안은 실제 게임과 같은 방식(코드로 찍은 도트)으로 그렸고 움직여요. 이름과 숫자는 모두 예시예요.</p></div>
@@ -153,7 +148,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 
 <section class="band" id="battle"><div class="wrap">
 <h2>시안 1. 던전 전투: 삿갓 검객의 연속 베기</h2>
-<div class="stage">
+<div class="mech"><div class="stage">
 <canvas data-scene="battle" aria-label="삿갓을 쓴 붉은 머리 검객이 잔상을 남기며 고블린 무리를 연달아 베고 고블린 족장에게 마무리 일격을 넣는 장면"></canvas>
 <div class="ui pnl zone" style="left:22%;padding:.6cqw 1.6cqw"><b style="font-size:2.2cqw">고블린 소굴 2층</b><em>방 3 / 6 · 추천 레벨 10 ~ 20</em></div>
 <div class="ui pnl hud">
@@ -165,13 +160,13 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <div class="slot sk"><sup>F</sup><div class="ico" style="background:#d8b070"></div><sub>받아치기</sub></div>
 <div class="slot it"><sup>1</sup><div class="ico" style="background:#e8453c"></div><sub>3</sub></div>
 </div></div>
-</div>
+</div><i class="clamp" style="left:.45cqw"></i><i class="clamp" style="right:.45cqw"></i><div class="mk"><span>Tab</span>메뉴<span>I</span>부품<span>M</span>지도<span>Esc</span>옵션</div></div>
 <p class="cap">대시로 파고들어 베기 → 다음 적으로 이어 대시 → 회전 베기 → 족장에게 마무리 일격. 맞는 순간 적이 하얗게 번쩍이고, 붉은 먹물이 튀고, 마무리에는 화면이 흔들려요. 오른쪽 위에 연속 타격 수(HIT)가 올라가요.</p>
 </div></section>
 
 <section class="band alt" id="inv"><div class="wrap">
 <h2>시안 2. 인벤토리: 몸 모양 칸 + 목록</h2>
-<div class="stage" style="background:#1b1824">
+<div class="mech"><div class="stage" style="background:#1b1824">
 <div class="ui inv">
 <div class="doll">
 <div class="slot6 head"><canvas data-pt="head:#b8c4d6"></canvas><span>머리</span><i class="g2">보통</i></div>
@@ -193,30 +188,16 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <div class="bar2"><i></i></div>
 </div>
 </div>
-</div>
+</div><i class="clamp" style="left:.45cqw"></i><i class="clamp" style="right:.45cqw"></i><div class="mk"><span>Tab</span>메뉴<span>I</span>부품<span>M</span>지도<span>Esc</span>옵션</div></div>
 <p class="cap">스케치처럼 왼쪽에 몸 모양으로 칸을 놓았어요(위 머리, 가운데 왼팔·몸통·오른팔, 아래 두 다리). 오른쪽은 [부품][소모품] 탭, 목록 줄, 오른쪽 끝 스크롤 막대예요. 목록에서 고르면 끼울 수 있는 칸이 빛나고, 지금 것과 비교한 숫자(▲▼)가 나와요. 던전 안에서는 끼울 수 없고, 가방에만 담겨요.</p>
 </div></section>
 <section class="band" id="play"><div class="wrap">
-<h2>시안 3. 기기 프레임: 던전 밖의 모든 메뉴</h2>
-<div class="stage dframe">
-<div class="ui fr">
-<div class="logo">REBUILD</div>
-<div class="phone2">
-<div class="sb"><span>12/21</span><span class="cam"></span><span>▂▄▆ ▮</span></div>
-<div class="music"><small>음악</small><div class="mc"><i>◀</i><i>❚❚</i><i>▶</i></div><small class="tr">슬라임 굴 - 첫 번째 방</small></div>
-<div class="apps">
-<b class="hot"><canvas data-app="dun"></canvas>던전</b><b><canvas data-app="part"></canvas>부품</b>
-<b><canvas data-app="forge"></canvas>작업대</b><b><canvas data-app="shop"></canvas>상점</b>
-<b><canvas data-app="save"></canvas>저장</b><b><canvas data-app="set"></canvas>옵션</b>
-</div>
-<div class="nav"><span>☰</span><span>◻</span><span>◀</span></div>
-</div>
-<div class="scr"><canvas data-scene="hide" aria-label="은신처에 선 삿갓 검객과 칼 걸이, 둥근 창 밖 달밤"></canvas></div>
-<div class="talk"><b>검객</b><span>…</span><i>▼</i></div>
-<div class="keys"><span>Tab</span>폰 <span>I</span>부품 <span>M</span>지도 <span>Esc</span>옵션</div>
-</div>
-</div>
-<p class="cap">보내 주신 DIAL-ogue 화면의 틀을 가져왔어요. 왼쪽 위 로고, 그 아래 폰(날짜·음악·앱), 오른쪽 큰 화면, 아래 이름표가 붙은 말상자, 오른쪽 아래 단축키 줄이에요. 마을 대신 이 화면이 거점이에요. 폰 앱을 누르면 오른쪽 화면이 그 앱으로 바뀌어요(던전 → 손그림 지도, 부품 → 인벤토리, 작업대 → 부품 교체, 상점 → 상품 목록). 대사는 없고 말상자에는 표정과 짧은 소리 표시(…, !)만 떠요. 던전 안에서는 틀이 사라지고 화면 전체가 전투 화면이 돼요.</p>
+<h2>시안 3. 은신처: 던전 밖 메뉴 화면</h2>
+<div class="mech"><div class="stage" style="aspect-ratio:16/9">
+<canvas data-scene="hide" aria-label="은신처에 선 삿갓 검객과 메뉴"></canvas>
+<div class="ui pnl hubm"><h4>은신처</h4><b class="go">던전 입장</b><b>부품 · 인벤토리</b><b>작업대 · 부품 교체</b><b>상점</b><b>저장</b><b>옵션</b></div>
+</div><i class="clamp" style="left:.45cqw"></i><i class="clamp" style="right:.45cqw"></i><div class="mk"><span>Tab</span>메뉴<span>I</span>부품<span>M</span>지도<span>Esc</span>옵션</div></div>
+<p class="cap">마을 대신 은신처 한 칸이 거점이에요. 메뉴는 게임 안 다른 창과 같은 반투명 어두운 판 그대로예요. [던전 입장]을 누르면 손그림 던전 지도가 열려요.</p>
 </div></section>
 
 <section class="band alt" id="world"><div class="wrap">
@@ -260,7 +241,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <section class="band" id="map"><div class="wrap">
 <h2>던전 지도: 손으로 그린 지도에서 던전을 골라요</h2>
 <div class="stage" style="aspect-ratio:960/560;background:#fffdf6"><canvas data-map aria-label="손으로 그린 REBUILD 던전 지도. 은신처, 슬라임 굴, 고블린 소굴, 메아리 동굴과 잠긴 다음 던전들" style="position:absolute;inset:0;width:100%;height:100%"></canvas></div>
-<p class="cap">폰의 [던전] 앱을 누르면 이 지도가 열려요. 진한 선은 첫 버전 던전, 회색 점선은 다음 업데이트 던전이에요. 해골은 보스예요.</p>
+<p class="cap">은신처의 [던전 입장]을 누르면 이 지도가 열려요. 진한 선은 첫 버전 던전, 회색 점선은 다음 업데이트 던전이에요. 해골은 보스예요.</p>
 <div class="grid" style="margin-top:16px">
 <div class="card"><h3>보내 주신 영상에서 가져온 것</h3><ul>
 <li><b>손그림 지도</b>로 지역을 먼저 짜고, 지역마다 분위기·몬스터·보스를 하나씩 정해요</li>
@@ -335,8 +316,8 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 </div></section>
 
 <section class="band" id="smith"><div class="wrap">
-<h2>시안 4. 작업대 앱: 불꽃 튀며 부품을 갈아 끼워요</h2>
-<div class="stage">
+<h2>시안 4. 작업대: 불꽃 튀며 부품을 갈아 끼워요</h2>
+<div class="mech"><div class="stage">
 <canvas data-scene="room" aria-label="대장간에서 주인공의 쇠 팔이 불꽃과 함께 떨어지고 대장장이가 금빛 새 팔을 망치질로 붙이는 장면"></canvas>
 <div class="ui pnl side"><h4>팔 교체</h4>
 <div class="row"><span>지금</span><span>낡은 쇠 팔 +0</span></div>
@@ -348,7 +329,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <div class="row"><span>방어</span><span class="dn">6 → 4</span></div>
 <div class="row"><span>비용</span><span style="color:#f2c94c">120 G</span></div>
 </div>
-</div>
+</div><i class="clamp" style="left:.45cqw"></i><i class="clamp" style="right:.45cqw"></i><div class="mk"><span>Tab</span>메뉴<span>I</span>부품<span>M</span>지도<span>Esc</span>옵션</div></div>
 <div class="steps">
 <div><b>1. 풀기</b>연결부에서 작은 불꽃이 튀며 덜컹거려요</div>
 <div><b>2. 분리</b>불꽃이 확 터지며 옛 팔이 떨어져요</div>
@@ -359,8 +340,8 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 </div></section>
 
 <section class="band alt" id="shop"><div class="wrap">
-<h2>시안 5. 상점 앱</h2>
-<div class="stage">
+<h2>시안 5. 상점</h2>
+<div class="mech"><div class="stage">
 <canvas data-scene="shop" aria-label="잡화점 카운터 뒤의 빨간 모자 상점 주인과 손님으로 온 주인공, 상품 목록"></canvas>
 <div class="ui pnl side" style="top:8%"><h4>잡화점</h4>
 <div class="row"><span><canvas data-it="rp"></canvas>빨간 물약</span><span>30 G</span></div>
@@ -370,7 +351,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <div class="row"><span><canvas data-it="leg"></canvas>튼튼한 도약 다리</span><span class="g3">520 G</span></div>
 <div class="row"><span>보유</span><span style="color:#f2c94c">1,513 G</span></div>
 </div>
-</div>
+</div><i class="clamp" style="left:.45cqw"></i><i class="clamp" style="right:.45cqw"></i><div class="mk"><span>Tab</span>메뉴<span>I</span>부품<span>M</span>지도<span>Esc</span>옵션</div></div>
 <p class="cap">상점 안은 게임 화면 그대로 보여주고, 상품 창을 옆에 띄워요. 큰 초상화 대신 캐릭터를 크게 보여줘요.</p>
 </div></section>
 
@@ -448,7 +429,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <h2>만드는 순서</h2>
 <div class="steps">
 <div><b>1단계</b>슬라임 굴 1층(방 5개), 검객 주인공, 슬라임, 전투 감각(연속 베기·대시·받아치기·HIT), 던전 화면 구조</div>
-<div><b>2단계</b>기기 프레임 화면, 인벤토리(몸 6칸 + 탭 목록), 대장간 교체 연출, 상점, 부품 12종, 저장</div>
+<div><b>2단계</b>은신처 메뉴 화면, 기계 테두리, 인벤토리(몸 6칸 + 탭 목록), 대장간 교체 연출, 상점, 부품 12종, 저장</div>
 <div><b>3단계</b>슬라임 굴 완성(3층, 갈림길 방, 귀환문, 거대 젤리왕)</div>
 <div><b>4단계</b>고블린 소굴, 칭호·장신구, 모바일 조작 다듬기</div>
 <div><b>5단계</b>메아리 동굴, 최종 보스, 난이도 조정, 배포</div>
@@ -458,7 +439,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 
 <section class="band" id="open"><div class="wrap">
 <h2>정할 것</h2>
-<div class="ask"><b>1. 기기 프레임</b>: 폰 앱 구성(던전·부품·작업대·상점·저장·옵션)과 오른쪽 화면(은신처)이 원하신 느낌인가요?</div>
+<div class="ask"><b>1. 기계 테두리</b>: 쇠 틀 두께, 볼트, 파이프가 원하신 느낌인가요?</div>
 <div class="ask"><b>2. 세 번째 지역</b>: 들판 → 숲 다음을 동굴로 했어요. 늪, 설원, 사막, 성 같은 다른 곳이 좋으면 바꿀게요.</div>
 <div class="ask"><b>3. 주인공 꾸미기</b>: 시작할 때 얼굴(눈·입)과 머리 색, 옷 색을 고르게 할까요?</div>
 <div class="ask"><b>4. 1단계 범위</b>: 위 '만드는 순서' 1단계부터 시작하면 될까요?</div>

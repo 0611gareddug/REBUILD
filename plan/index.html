@@ -93,7 +93,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 </head>
 <body>
 <nav class="scroll" aria-label="목차">
-<a href="#sum">요약</a><a href="#play">플레이 화면</a><a href="#world">세계</a><a href="#town">마을</a><a href="#zones">지역</a><a href="#map">지도</a><a href="#combat">전투</a><a href="#parts">몸 부품</a><a href="#smith">대장간</a><a href="#shop">상점</a><a href="#grow">성장</a><a href="#quest">퀘스트</a><a href="#ui">화면 구조</a><a href="#mobile">모바일</a><a href="#tech">기술</a><a href="#order">만드는 순서</a><a href="#open">정할 것</a><a href="#src">출처</a>
+<a href="#sum">요약</a><a href="#battle">전투 시안</a><a href="#play">마을 화면</a><a href="#world">세계</a><a href="#town">마을</a><a href="#zones">지역</a><a href="#map">지도</a><a href="#combat">전투</a><a href="#parts">몸 부품</a><a href="#smith">대장간</a><a href="#shop">상점</a><a href="#grow">성장</a><a href="#quest">퀘스트</a><a href="#ui">화면 구조</a><a href="#mobile">모바일</a><a href="#tech">기술</a><a href="#order">만드는 순서</a><a href="#open">정할 것</a><a href="#src">출처</a>
 </nav>
 
 <section class="band hero" id="sum"><div class="wrap">
@@ -112,6 +112,8 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <li>혼자 먼저, 멀티는 다음 업데이트, 대사 없이 연출로만</li>
 </ul></div>
 <div class="card"><h3>이번에 바뀐 점</h3><ul>
+<li><b>주인공</b>: 삿갓을 쓴 붉은 머리 검객으로 바꿨어요. 남보라 겉옷, 붉은 허리끈과 스카프, 짚신, 쇠로 된 오른팔(REBUILD의 몸 부품)에 칼을 들어요</li>
+<li><b>액션 강화</b>: 대시 잔상, 붉은 먹물 베기 궤적, 맞을 때 하얀 번쩍임과 넉백, 마무리 일격 화면 흔들림, 연속 타격 수</li>
 <li>캐릭터: 양배추 용사단 비율 그대로 16칸 너비로 키워 눈(흰 반짝임·눈동자 색), 머리결과 윤기, 옷 깃·주름, 신발 광택을 더 그린 방식으로 주인공·이장·상점 주인·대장장이·경비병·주민·고블린을 새로 찍음. 슬라임은 양배추 용사단 모양 그대로</li>
 <li>마을: 큰길과 세로길이 만나는 돌바닥 광장 한가운데 분수, 네 모서리 가로등, 북쪽에 이장의 큰 집(깃발)과 집 두 채, 남쪽에 시장 노점 세 칸(먹거리·물약·부품), 왼쪽 아래 대장간과 무기 걸이, 양배추 텃밭, 울타리</li>
 <li>모든 건물과 소품에 진한 테두리를 둘러 양배추 용사단처럼 또렷하게</li>
@@ -120,8 +122,26 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 </div>
 </div></section>
 
-<section class="band" id="play"><div class="wrap">
-<h2>시안 1. 마을에서 들판으로: 플레이 화면</h2>
+<section class="band" id="battle"><div class="wrap">
+<h2>시안 1. 전투: 삿갓 검객의 연속 베기</h2>
+<div class="stage">
+<canvas data-scene="battle" aria-label="삿갓을 쓴 붉은 머리 검객이 잔상을 남기며 고블린 무리를 연달아 베고 고블린 족장에게 마무리 일격을 넣는 장면"></canvas>
+<div class="ui pnl zone" style="left:22%;padding:.6cqw 1.6cqw"><b style="font-size:2.2cqw">고블린 숲</b><em>추천 레벨 10 ~ 20</em></div>
+<div class="ui pnl hud">
+<div class="bars"><span>Lv 14</span><div class="bar"><i style="width:38%;background:linear-gradient(#ff8fa8,#d82a40)"></i></div><span style="color:#f2c94c">4,280 G</span></div>
+<div class="slots">
+<div class="slot sk"><sup>Q</sup><div class="ico" style="background:#e8304a"></div><sub>베기</sub></div>
+<div class="slot sk"><sup>Spc</sup><div class="ico" style="background:#6a4ad8"></div><div class="cd"></div><sub>대시</sub></div>
+<div class="slot sk"><sup>R</sup><div class="ico" style="background:#3a3a7a"></div><sub>몸통</sub></div>
+<div class="slot sk"><sup>F</sup><div class="ico" style="background:#d8b070"></div><sub>받아치기</sub></div>
+<div class="slot it"><sup>1</sup><div class="ico" style="background:#e8453c"></div><sub>3</sub></div>
+</div></div>
+</div>
+<p class="cap">대시로 파고들어 베기 → 다음 적으로 이어 대시 → 회전 베기 → 족장에게 마무리 일격. 맞는 순간 적이 하얗게 번쩍이고, 붉은 먹물이 튀고, 마무리에는 화면이 흔들려요. 오른쪽 위에 연속 타격 수(HIT)가 올라가요.</p>
+</div></section>
+
+<section class="band alt" id="play"><div class="wrap">
+<h2>시안 2. 마을에서 들판으로: 플레이 화면</h2>
 <div class="stage">
 <canvas data-scene="field" aria-label="마을과 들판이 이어진 낮의 오픈월드에서 주인공이 슬라임을 공격하는 장면"></canvas>
 <div class="ui pnl zone"><b>햇살 들판</b><i>마을 바로 옆 풀밭. 슬라임이 통통 뛰어다닌다.</i><em>추천 레벨 1 ~ 10</em></div>
@@ -156,7 +176,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <p>슬라임, 고블린, 늑대, 해골이 사는 평화로운 판타지 대륙이에요. 주인공은 큰 부상으로 몸 일부를 잃은 모험가이고, 마을 대장장이가 쇠로 된 팔을 만들어 붙여 준 날부터 이야기가 시작돼요. 몬스터와 보스에게서 나온 재료로 새 부품을 만들어 몸을 다시 지으며(REBUILD) 더 먼 지역으로 나아가요.</p>
 <div class="grid">
 <div class="card"><h3>색</h3><p>밝은 풀빛, 하늘색 강, 따뜻한 나무색 집, 빨강·파랑·주황 지붕. 해는 왼쪽 위에 있고 모든 물체가 오른쪽 아래로 옅은 그림자를 드리워요. 탁한 색은 쓰지 않아요.</p></div>
-<div class="card"><h3>캐릭터</h3><p>양배추 용사단처럼 둥근 머리의 작은 2등신이에요. 머리 모양만 봐도 역할이 보여요. 이장은 흰 머리와 수염, 상점 주인은 빨간 모자와 앞치마, 대장장이는 빨간 두건과 수염, 경비병은 깃털 투구, 마법사는 보라 두건이에요. 주인공 오른손은 쇠 팔이라 회색으로 보여요.</p></div>
+<div class="card"><h3>캐릭터</h3><p>주인공은 삿갓 쓴 떠돌이 검객이에요. 양배추 용사단처럼 둥근 머리의 작은 2등신이에요. 머리 모양만 봐도 역할이 보여요. 이장은 흰 머리와 수염, 상점 주인은 빨간 모자와 앞치마, 대장장이는 빨간 두건과 수염, 경비병은 깃털 투구, 마법사는 보라 두건이에요. 주인공 오른손은 쇠 팔이라 회색으로 보여요.</p></div>
 <div class="card"><h3>이야기 전하는 법</h3><p>대사는 없어요. NPC 머리 위 아이콘, 표정과 몸짓, 지역에 들어갈 때 뜨는 이름과 한 줄 설명, 보스 등장 장면으로 이야기를 풀어요.</p></div>
 </div>
 </div></section>
@@ -216,7 +236,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 </div>
 </div></section>
 <section class="band" id="combat"><div class="wrap">
-<h2>전투: 피하고, 막고, 부품 스킬로 끝내요</h2>
+<h2>전투: 파고들고, 받아치고, 연속으로 베요</h2>
 <p>몬스터마다 공격 전에 신호(몸이 빨갛게 번쩍이거나 바닥에 경고 표시)를 주고, 그걸 보고 피하거나 막아야 살아남게 해요. 쉽지 않게 만들어요.</p>
 <div class="tw"><table>
 <thead><tr><th>동작</th><th>PC</th><th>모바일</th><th>설명</th></tr></thead>
@@ -230,6 +250,14 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <tr><td>소모품</td><td><span class="k">1</span>~<span class="k">5</span></td><td>소모품 칸</td><td>물약은 마시는 데 1초 걸려서 싸우는 중엔 쓰기 어려워요</td></tr>
 <tr><td>상호작용</td><td><span class="k">E</span></td><td>가까이 가면 버튼이 나타남</td><td>NPC, 상자, 워프</td></tr>
 </tbody></table></div>
+<h3>액션 게임답게 만드는 것</h3>
+<ul>
+<li><b>연속 베기</b>: 기본 공격 3단(베기 → 베기 → 찌르기). 대시로 마지막 타를 끊고 다음 적에게 바로 이어 갈 수 있어요</li>
+<li><b>대시 베기</b>: 대시 중 공격하면 지나가며 베는 돌진 베기. 지나간 자리에 붉은 먹선이 남아요</li>
+<li><b>받아치기</b>(F): 맞기 직전에 누르면 칼로 받아쳐 적이 비틀거리고, 그 사이 공격은 모두 치명타</li>
+<li><b>연속 타격(HIT)</b>: 맞지 않고 이어 갈수록 숫자가 올라가고 10·25·50 HIT마다 공격력이 조금씩 올라요. 맞으면 0으로</li>
+<li><b>마무리 일격</b>: 적 체력이 낮을 때 Q를 누르면 화면이 멈칫하고 크게 벱니다</li>
+</ul>
 <h3>어렵게 만드는 장치</h3>
 <ul>
 <li>슬라임은 떼로 몰려 몸통 박치기, 고블린은 둘러싸고 궁수는 뒤에서 쏴요</li>
@@ -264,7 +292,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 </div></section>
 
 <section class="band" id="smith"><div class="wrap">
-<h2>시안 2. 대장간: 불꽃 튀며 부품을 갈아 끼워요</h2>
+<h2>시안 3. 대장간: 불꽃 튀며 부품을 갈아 끼워요</h2>
 <div class="stage">
 <canvas data-scene="room" aria-label="대장간에서 주인공의 쇠 팔이 불꽃과 함께 떨어지고 대장장이가 금빛 새 팔을 망치질로 붙이는 장면"></canvas>
 <div class="ui pnl side"><h4>팔 교체</h4>
@@ -288,7 +316,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 </div></section>
 
 <section class="band alt" id="shop"><div class="wrap">
-<h2>시안 3. 상점</h2>
+<h2>시안 4. 상점</h2>
 <div class="stage">
 <canvas data-scene="shop" aria-label="잡화점 카운터 뒤의 빨간 모자 상점 주인과 손님으로 온 주인공, 상품 목록"></canvas>
 <div class="ui pnl side" style="top:8%"><h4>잡화점</h4>
@@ -398,6 +426,7 @@ th{background:#f0e6d2;color:#5e3a22;font-weight:600}
 <ul>
 <li>게임 구조 참고: 김's RPG(로블록스, 제작 김'studio)와 보내 주신 개발 이야기 영상(손그림 지도, 업데이트 방식, 실패 사례). 지역별 추천 레벨, 퀘스트 따라 성장, 워프, 칭호·장신구라는 방식만 참고했어요. <a href="https://www.roblox.com/ko/games/86044338011065/s-RPG">게임 페이지</a></li>
 <li>그림체 기준: 양배추 용사단(사용자님의 이전 게임, github.com/0611gareddug/-). 캐릭터를 찍는 방식과 슬라임 모양을 이어받았어요.</li>
+<li>주인공 분위기 참고: 보내 주신 삿갓 검객 일러스트(서명 @KSUWABE). 삿갓·붉은 머리·남보라 옷·붉은 먹물이라는 느낌만 참고했고 그림은 가져오지 않았어요. 설명창에 쓰실 때 작가 이름을 함께 적어 주세요.</li>
 <li>글꼴: Galmuri(이민서, SIL Open Font License 1.1). <a href="https://github.com/quiple/galmuri">github.com/quiple/galmuri</a></li>
 <li>이 문서의 모든 도트 그림은 코드로 직접 찍은 오리지널이에요.</li>
 </ul>

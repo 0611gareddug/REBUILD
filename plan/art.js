@@ -288,6 +288,29 @@ if(T>.70&&T<.74){c.fillStyle='rgba(255,255,255,.35)';c.fillRect(camX-10,camY-10,
 c.restore();
 const combo=T<.30?0:T<.46?1:T<.56?3:T<.72?4:T<.95?12:0;if(combo){const pop=1;bigText(c,430,70,String(combo),'#ffe066',8);bigText(c,430+String(combo).length*32+8,86,'HIT','#ffffff',5)}}
 
+/* ── 은신처(기기 프레임 오른쪽 화면) ── */
+const HIDE_BG=(()=>{const W2=480,H2=270,cv=mk(W2,H2),c=cv.getContext('2d');
+for(let x=0;x<W2;x+=12){R(c,x,0,12,150,x%24?'#5a4a6a':'#54465f');R(c,x,0,1,150,'#46384f');R(c,x+11,0,1,150,'#685878')}R(c,0,0,W2,8,'#3a2e44');R(c,0,146,W2,5,'#3a2e44');
+for(let y=151;y<H2;y++)for(let x=0;x<W2;x++){const by=Math.floor((y-151)/12),e=(y-151)%12===0||((x+(by%2)*30)%60===0);P(c,x,y,e?'#6a5a3e':(by%2?'#a08a5a':'#988252'))}
+/* 둥근 창: 밤하늘 달 */
+ell(c,240,60,38,38,'#2a2238');ell(c,240,60,34,34,'#2c3a78');ell(c,240,66,34,28,'#3a4a8e');ell(c,256,46,9,9,'#fff3d6');ell(c,258,45,8,8,'#ffe9b0');for(let k=0;k<10;k++)P(c,214+hash(k,1)*50,36+hash(k,2)*40,'#e0e0ff');R(c,206,60,68,2,'#2a2238');R(c,239,26,2,68,'#2a2238');
+/* 칼 걸이 */
+R(c,330,40,90,4,'#3a2e44');[0,1,2].forEach(i=>{R(c,340+i*26,44,3,56,'#2a2238');R(c,341+i*26,46,1,50,i===1?'#e8304a':'#dfe6ef');R(c,336+i*26,90,11,3,'#d8b04a')});
+/* 벽 지도·쪽지 */
+R(c,60,34,80,56,'#2a2238');R(c,62,36,76,52,'#f0e6c8');for(let k=0;k<6;k++)line(c,66+k*12,48+Math.sin(k)*8,74+k*12,60+Math.cos(k)*8,'#5e3a22');P(c,110,62,'#e8304a');P(c,111,62,'#e8304a');R(c,150,40,18,22,'#ffe066');R(c,152,44,14,1,'#8a5a34');R(c,152,48,10,1,'#8a5a34');
+/* 화로·등불 */
+R(c,404,118,40,34,'#2a2238');R(c,406,120,36,30,'#6c7384');R(c,412,126,24,14,'#3a2020');
+/* 이부자리·상자 */
+R(c,40,186,110,40,'#2a2238');R(c,42,188,106,36,'#c04848');R(c,42,188,106,8,'#e8e4d0');R(c,46,200,98,2,'#9c3a3a');
+R(c,360,190,36,30,'#2a2238');R(c,362,192,32,26,'#a8683a');R(c,362,192,32,6,'#c8884c');R(c,376,200,4,6,'#f6d35a');R(c,402,200,24,20,'#2a2238');R(c,404,202,20,16,'#b8c4d6');P(c,413,209,'#5ff0e6');
+return cv})();
+const HERO_BIG=big(SPR.hero[0],4);
+function drawHide(c,t){c.imageSmoothingEnabled=false;c.drawImage(HIDE_BG,0,0);
+const f=Math.floor(t/110)%3;R(c,416,128-f,16,10+f,'#ff8a2a');R(c,419,130-f,10,7,'#ffe066');c.save();c.globalCompositeOperation='lighter';ell(c,424,130,60+f,40,'rgba(255,140,60,.06)');ell(c,424,130,30,20,'rgba(255,170,80,.08)');c.restore();
+const b=Math.floor(t/700)%2;R(c,206,250,70,6,'rgba(0,0,0,.3)');c.drawImage(HERO_BIG,200,256-HERO_BIG.height+8+b);
+/* 먼지 */
+for(let k=0;k<12;k++){const x=(hash(k,4)*480+t*.006*(1+k%3))%480,y=(hash(k,5)*200+Math.sin(t/900+k)*8);P(c,x,y,'rgba(255,240,200,.5)')}}
+
 /* ── 대장간 안 ── */
 function smithy(){const cv=mk(W,H),c=cv.getContext('2d');
 for(let x=0;x<W;x+=12){R(c,x,0,12,120,x%24?'#b8804a':'#b07a44');R(c,x,0,1,120,'#8a5a34');R(c,x+11,0,1,120,'#cc9a60')}R(c,0,0,W,10,'#6e4426');for(let x=60;x<W;x+=140)R(c,x,0,10,120,'#7a4a2a');R(c,0,116,W,6,'#6e4426');
@@ -370,7 +393,7 @@ else{R(c,4,2,4,6,'#c8925a');R(c,4,8,5,3,'#8a5a34');R(c,3,11,7,1,'#5e3a22')}
 outline(cv,OL)});
 
 /* 실행 */
-const scenes=[...document.querySelectorAll('canvas[data-scene]')].map(cv=>{const k=cv.dataset.scene;cv.width=W;cv.height=H;return{cv,c:cv.getContext('2d'),f:{field:drawField,hub:(c,t)=>drawField(c,t,1),room:drawSmithy,shop:drawShop,battle:drawBattle}[k],on:true}});
+const scenes=[...document.querySelectorAll('canvas[data-scene]')].map(cv=>{const k=cv.dataset.scene;cv.width=k==='hide'?480:W;cv.height=k==='hide'?270:H;return{cv,c:cv.getContext('2d'),f:{hide:drawHide,field:drawField,hub:(c,t)=>drawField(c,t,1),room:drawSmithy,shop:drawShop,battle:drawBattle}[k],on:true}});
 document.querySelectorAll('canvas[data-mini]').forEach(cv=>{cv.width=160;cv.height=90;mini(cv)});
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io=new IntersectionObserver(es=>es.forEach(e=>{const s=scenes.find(s=>s.cv===e.target);if(s)s.on=e.isIntersecting}));scenes.forEach(s=>io.observe(s.cv));
@@ -382,6 +405,11 @@ else if(k==='body'){R(c,3,2,10,12,col);R(c,3,2,10,2,l);R(c,10,4,3,10,d);R(c,6,6,
 else if(k==='arm'){R(c,6,1,5,10,col);R(c,6,1,2,10,l);R(c,9,1,2,10,d);P(c,8,4,'#5ff0e6');R(c,5,11,7,4,d);R(c,5,11,7,1,col)}
 else if(k==='leg'){R(c,5,1,6,9,col);R(c,5,1,2,9,l);R(c,9,1,2,9,d);P(c,8,5,'#5ff0e6');R(c,4,10,9,3,d);R(c,3,13,10,2,col)}
 outline(cv,OUT)});
+const APP={dun:["..oooooo..",".oSSSSSSo.","oSkkkkkkSo","oSkkkkkkSo","oSkoookkSo","oSkkkkkkSo","oSkkkkkkSo","oooooooooo"],
+part:IC.part,forge:["..........","oooooooo..","oMMMMMMMoo","oowMMMMMMo","...oMMo...","...oMMo...","..oMMMMo..","..oooooo.."],shop:["...oo.....","..oYYo....",".oYYYYo...","oYyYYyYo..","oYYYYYYo..","oYYyyYYo..",".oYYYYo...","..oooo...."],
+save:["oooooooooo","oCCwwwwCCo","oCCwwwwCCo","oCCCCCCCCo","oCwwwwwwCo","oCwkkkkwCo","oCwwwwwwCo","oooooooooo"],set:IC.set,exit:["ooooo.....","oWWWo..o..","oWWWo..oo.","oWWWooooRo","oWWWooooRo","oWWWo..oo.","oWWWo..o..","ooooo....."]};
+const APM=Object.assign({},ICM,{S:'#8a84a6',k:'#1a1424',w:'#e8eef6',W:'#c8a060',R:'#e8304a'});
+document.querySelectorAll('canvas[data-app]').forEach(cv=>{const a=art(APP[cv.dataset.app],APM);cv.width=a.width;cv.height=a.height;cv.getContext('2d').drawImage(a,0,0)});
 window.__ready=true;
 }
 /* 손그림 월드 지도 (영상의 손그림 지도에서 영감) */
@@ -409,7 +437,7 @@ txt('뱀의 늪',800,400,22,1);for(let i=0;i<3;i++)tree(750+i*36,440,1);skull(88
 txt('바위 언덕',640,290,18,1);txt('(숨은 입구)',640,312,14,1);
 /* 지금 만드는 지역 */
 blob(220,320,110,90,5,'#fff6d8');blob(400,330,90,110,6,'#eaf8dc');blob(560,190,110,80,7,'#dcefd8');blob(560,440,110,70,8,'#ecdff8');
-txt('햇살 마을',220,290,24);hut(180,330);hut(215,345);hut(255,328);txt('거점',220,388,15);
+txt('은신처',220,290,24);hut(180,330);hut(215,345);hut(255,328);txt('거점',220,388,15);
 txt('슬라임 굴',400,300,22);txt('Lv 1~10',400,322,15);slime(375,360);slime(420,380);skull(440,420,'거대 젤리왕');
 txt('고블린 소굴',560,170,22);txt('Lv 10~20',560,192,15);for(let i=0;i<4;i++)pine(500+i*30,230,0);skull(640,214,'고블린 족장');
 txt('메아리 동굴',560,425,22);txt('Lv 20~30',560,447,15);c.strokeStyle='#222';c.lineWidth=4;c.beginPath();c.arc(500,480,16,Math.PI,0);c.stroke();skull(630,470,'잠든 바위 거인');
